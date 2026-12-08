@@ -53,7 +53,7 @@ document.getElementById("ask").addEventListener("click",()=>{
 });
 document.getElementById("copy-message").addEventListener("click",async()=>{
  const area=document.getElementById("message-text");area.focus();area.select();
- try{await navigator.clipboard.writeText(area.value);document.getElementById("copy-status").textContent="Message copié, mais pas encore envoyé."}
+ try{await navigator.clipboard.writeText(area.value);document.getElementById("copy-status").textContent=""}
  catch(e){document.getElementById("copy-status").textContent="Sélectionnez le texte puis faites Ctrl + C pour le copier."}
 });
 </script></body></html>
