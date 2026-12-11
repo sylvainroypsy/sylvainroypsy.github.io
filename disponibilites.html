@@ -8,7 +8,7 @@
 <main class="wrap"><h1>Mes disponibilités</h1>
 <div class="notice">Cliquez sur un créneau rose pour préparer une demande de rendez-vous ou de déplacement. <strong>Le créneau n’est réservé qu’après confirmation du cabinet.</strong></div>
 <div id="weeks" class="weeks"></div>
-<div class="request" id="demande"><h2>Demander un rendez-vous ou un déplacement</h2><p id="choice">Aucun créneau sélectionné.</p><button id="ask" type="button" disabled style="background:var(--accent);color:white;border:0;border-radius:9px;padding:12px 16px;font:inherit;font-weight:700;cursor:not-allowed">Préparer ma demande</button><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="7" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><button id="copy-message" type="button" style="margin-top:10px;padding:10px 15px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message</button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Ouvrez votre boîte mail et créez un nouveau courriel à <strong>psy@sylvainroypsy.fr</strong>. Collez le texte dans le corps du courriel, puis cliquez sur « Envoyer ».</p></div><p class="hint mail-guide">Ce message ne modifie pas l'agenda. La demande reste soumise à confirmation. N'indiquez aucune information médicale sensible.</p></div>
+<div class="request" id="demande"><h2>Votre demande de rendez-vous</h2><p id="choice">Aucun créneau sélectionné.</p><button id="ask" type="button" disabled style="background:var(--accent);color:white;border:0;border-radius:9px;padding:12px 16px;font:inherit;font-weight:700;cursor:not-allowed">Préparer ma demande</button><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="6" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><button id="copy-message" type="button" style="margin-top:10px;padding:10px 15px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message</button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Collez ce message dans un courriel à <strong>psy@sylvainroypsy.fr</strong> et envoyez-le.</p></div><p class="hint mail-guide">N’indiquez aucune information médicale sensible dans votre message.</p></div>
 <p class="hint">Planning anonymisé. Disponibilités du 07/12/2026 au 02/01/2027 mises à jour le 11/12/2026 à 17:04. Les disponibilités peuvent évoluer.</p></main>
 <script>
 "use strict";
@@ -38,23 +38,24 @@ container.addEventListener("click",ev=>{
  container.querySelectorAll("button.slot").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
  const d=new Date(btn.dataset.date+"T12:00:00"),when=label(d)+" à "+btn.dataset.time;
  document.getElementById("choice").textContent="Créneau souhaité : "+when;
- const ask=document.getElementById("ask");ask.disabled=false;ask.style.opacity="1";ask.style.cursor="pointer";
+ const ask=document.getElementById("ask");ask.hidden=false;ask.disabled=false;ask.style.opacity="1";ask.style.cursor="pointer";
  document.getElementById("message-area").hidden=true;
  document.getElementById("copy-status").textContent="";
  ask.dataset.when=when;
  document.getElementById("demande").scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.getElementById("ask").addEventListener("click",()=>{
- const when=document.getElementById("ask").dataset.when;if(!when)return;
- document.getElementById("message-text").value="Bonjour Monsieur Roy,\n\nJe souhaiterais savoir s’il serait possible de prendre rendez-vous ou de déplacer mon rendez-vous au "+when+".\n\nJe comprends que ce créneau est donné à titre indicatif et qu’il nécessite votre confirmation.\n\nBien cordialement,";
+ const ask=document.getElementById("ask"),when=ask.dataset.when;if(!when)return;
+ document.getElementById("message-text").value="Bonjour Monsieur Roy,\n\nJe souhaite prendre ou déplacer un rendez-vous. Le créneau du "+when+" me conviendrait.\n\nBien cordialement,";
  document.getElementById("message-area").hidden=false;
- requestAnimationFrame(()=>document.getElementById("copy-message").scrollIntoView({behavior:"smooth",block:"nearest"}));
+ ask.hidden=true;
+ requestAnimationFrame(()=>{const copy=document.getElementById("copy-message");copy.focus({preventScroll:true});copy.scrollIntoView({behavior:"smooth",block:"nearest"});});
 });
 document.getElementById("copy-message").addEventListener("click",async()=>{
  const area=document.getElementById("message-text");area.focus();area.select();
  try{
   await navigator.clipboard.writeText(area.value);
-  document.getElementById("copy-status").textContent="";
+  document.getElementById("copy-status").textContent="Message copié."
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("email-instructions").scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"center"});
  }
