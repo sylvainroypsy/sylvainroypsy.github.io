@@ -29,6 +29,9 @@ nav{display:flex;flex-wrap:wrap;gap:3px 18px}nav a{font-size:.91rem;text-decorat
 @media(max-width:380px){.wrap,.nav,.intro{padding-inline:16px}}
 .floating-back-to-top{position:fixed;right:22px;bottom:22px;z-index:150;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;box-shadow:0 4px 14px #1b333650}.floating-back-to-top:hover{background:#155048}@media(max-width:580px){.floating-back-to-top{right:14px;bottom:14px}}
 #contenu{scroll-margin-top:105px}@media(max-width:760px){#contenu{scroll-margin-top:170px}}
+header nav{align-items:center}
+header nav .nav-contact{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:9px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.2;text-decoration:none}
+header nav .nav-contact:hover{background:#155048;text-decoration:none}
 </style>
 </head>
 <body id="haut">
@@ -39,7 +42,7 @@ nav{display:flex;flex-wrap:wrap;gap:3px 18px}nav a{font-size:.91rem;text-decorat
 <a href="index.html">Accueil</a>
 <a href="publications.html">Recherche et publications</a>
 <a href="ressources.html" aria-current="page">Ressources pédagogiques</a>
-<a href="index.html#contact">Contact</a>
+<a class="nav-contact" href="index.html#contact">Contact</a>
 </nav>
 </div></header>
 <main id="contenu">
