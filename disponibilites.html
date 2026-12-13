@@ -52,7 +52,12 @@ document.getElementById("ask").addEventListener("click",()=>{
  document.getElementById("message-text").value="Bonjour Monsieur Roy,\n\nJe souhaite prendre ou déplacer un rendez-vous. Le créneau du "+when+" me conviendrait.\n\nBien cordialement,";
  document.getElementById("message-area").hidden=false;
  ask.hidden=true;
- requestAnimationFrame(()=>{const copy=document.getElementById("copy-message");copy.focus({preventScroll:true});copy.scrollIntoView({behavior:"smooth",block:"nearest"});});
+ requestAnimationFrame(()=>{
+  const copy=document.getElementById("copy-message");
+  copy.focus({preventScroll:true});
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:document.documentElement.scrollHeight,behavior:reduceMotion?"instant":"smooth"});
+ });
 });
 document.getElementById("copy-message").addEventListener("click",async()=>{
  const area=document.getElementById("message-text");area.focus();area.select();
