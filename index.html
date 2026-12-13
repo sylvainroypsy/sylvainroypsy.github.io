@@ -51,9 +51,10 @@ header nav .nav-button:hover{background:#155048;text-decoration:none}
 #contact:target>.wrap{padding-block-end:12px;outline-offset:-3px;border-radius:12px}
 :is(#approche-clinique,#sante-psy-etudiant,#mon-soutien-psy,#consultations-hors-dispositif,#premier-rendez-vous-enfant,#modalites-consultation):target>.section-selected,#contact:target>.wrap>.section-selected{display:inline-block;position:absolute;inset-block-start:12px;inset-inline-end:18px;border-radius:999px;background:var(--mist);color:var(--accent);padding:.25em .65em;margin:0;white-space:nowrap;font-size:.78rem;line-height:1.35;font-weight:700;letter-spacing:normal}
 
-.heading-ornament{display:inline-flex;align-items:center;gap:6px;margin-inline-start:.26em;vertical-align:.12em;white-space:nowrap;font-size:clamp(.78rem,.68em,1.45rem);line-height:1;letter-spacing:normal}
-.heading-ornament::before{content:"";display:block;flex:none;width:clamp(20px,3vw,48px);height:4px;border-radius:999px;background:var(--accent)}
-@media(max-width:580px){.heading-ornament{gap:4px}.heading-ornament::before{width:20px;height:3px}}
+.heading-ornament{display:inline-block;margin-inline-start:.26em;vertical-align:.12em;white-space:nowrap;font-size:clamp(.78rem,.68em,1.45rem);line-height:1;letter-spacing:normal}
+main .eyebrow{display:block}
+main :is(h1,h2,h3,h4,.eyebrow)::after{content:"";display:block;width:clamp(34px,5vw,72px);height:4px;margin-block-start:8px;border-radius:999px;background:var(--accent)}
+main :is(h4,.eyebrow,.quick-links-title,.dispositif-title)::after{width:clamp(24px,3vw,40px);height:3px;margin-block-start:6px}
 </style>
 </head>
 <body>
