@@ -7,9 +7,12 @@
 .floating-page-actions{position:fixed;right:22px;bottom:22px;z-index:150;display:flex;align-items:center;gap:10px}.floating-back-to-top,.floating-home-link{display:flex;align-items:center;justify-content:center;height:44px;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;box-shadow:0 4px 14px #1b333650}.floating-back-to-top{width:44px}.floating-home-link{padding-inline:15px;font-size:.92rem;font-weight:700;white-space:nowrap}.floating-back-to-top:hover,.floating-home-link:hover{background:#155048}@media(max-width:580px){.floating-page-actions{right:14px;bottom:14px}}
 header .nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:9px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.2;text-decoration:none}
 header .nav-button:hover{background:#155048;text-decoration:none}
+[hidden]{display:none!important}.child-review{position:sticky;top:8px;z-index:2;margin-block:0 12px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.child-review button{min-height:44px;background:var(--accent);color:white;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}.child-review button:disabled{opacity:.55}
 </style></head><body id="haut">
 <main class="wrap"><h1>Mes disponibilités</h1>
-<div class="notice">Cliquez sur un créneau rose pour préparer une demande de rendez-vous ou de déplacement. <strong>Le créneau n’est réservé qu’après confirmation du cabinet.</strong></div>
+<div class="notice" id="single-mode-note">Cliquez sur un créneau rose pour préparer une demande de rendez-vous ou de déplacement. <strong>Le créneau n’est réservé qu’après confirmation du cabinet.</strong></div>
+<div class="notice" id="child-note" hidden><strong>Consultation enfants : plusieurs rendez-vous</strong><br>Cliquez sur les créneaux roses qui vous conviennent. Un deuxième clic retire un créneau. Aucun créneau n’est réservé avant confirmation du cabinet.</div>
+<div class="child-review" id="child-review" hidden><span id="child-count" role="status">Aucun créneau sélectionné</span><button type="button" id="review-slots" disabled>Voir ma sélection</button></div>
 <div id="weeks" class="weeks"></div>
 <div class="request" id="demande"><h2>Votre demande de rendez-vous</h2><p id="choice">Aucun créneau sélectionné.</p><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="6" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><button id="copy-message" type="button" style="margin-top:10px;width:min(100%,360px);min-height:44px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message dans le mail réponse<br><strong style="overflow-wrap:anywhere">sroy.psychologue@gmail.com et envoyez-le.</strong></button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Collez ce message dans le courriel réponse sroy.psychologue@gmail.com <strong>et envoyez-le.</strong></p></div></div>
 <p class="hint">Planning anonymisé. Disponibilités du 07/12/2026 au 02/01/2027 mises à jour le 13/12/2026 à 02:04. Les disponibilités peuvent évoluer.</p></main>
@@ -36,8 +39,37 @@ for(let w=0;w<3;w++){
  }
  week.appendChild(daysEl);container.appendChild(week)
 }
+const childMode=new URLSearchParams(location.search).get("mode")==="enfants";
+const chosen=new Map();
+const el=id=>document.getElementById(id);
+if(childMode){
+ el("single-mode-note").hidden=true;
+ el("child-note").hidden=false;
+ el("child-review").hidden=false;
+ el("review-slots").addEventListener("click",()=>{
+  if(!chosen.size)return;
+  el("demande").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  el("copy-message").focus({preventScroll:true});
+ });
+}
 container.addEventListener("click",ev=>{
  const btn=ev.target.closest("button.slot");if(!btn)return;
+ if(childMode){
+  const key=btn.dataset.date+"T"+btn.dataset.time;
+  if(chosen.has(key))chosen.delete(key);
+  else chosen.set(key,label(new Date(btn.dataset.date+"T12:00:00"))+" à "+btn.dataset.time);
+  btn.setAttribute("aria-pressed",String(chosen.has(key)));
+  btn.textContent=(chosen.has(key)?"✓ Sélectionné · ":"Libre · ")+btn.dataset.time;
+  const times=[...chosen].sort(([a],[b])=>a.localeCompare(b)).map(([,v])=>v);
+  const n=times.length;
+  el("child-count").textContent=n?(n+" créneau"+(n===1?" sélectionné":"x sélectionnés")):"Aucun créneau sélectionné";
+  el("review-slots").disabled=!n;
+  el("choice").textContent=n?"Créneaux souhaités : "+times.join(" ; ")+".":"Aucun créneau sélectionné.";
+  el("message-area").hidden=!n;
+  el("copy-status").textContent="";
+  el("message-text").value=n?"Bonjour Monsieur Roy,\n\nJe souhaite prendre rendez-vous pour mon enfant. Voici les créneaux qui me conviennent :\n"+times.map(t=>"• "+t).join("\n")+"\n\nBien cordialement,":"";
+  return;
+ }
  container.querySelectorAll("button.slot").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
  const d=new Date(btn.dataset.date+"T12:00:00"),when=label(d)+" à "+btn.dataset.time;
  document.getElementById("choice").textContent="Créneau souhaité : "+when;
