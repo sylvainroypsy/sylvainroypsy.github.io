@@ -41,24 +41,28 @@ container.addEventListener("click",ev=>{
  container.querySelectorAll("button.slot").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
  const d=new Date(btn.dataset.date+"T12:00:00"),when=label(d)+" à "+btn.dataset.time;
  document.getElementById("choice").textContent="Créneau souhaité : "+when;
- const ask=document.getElementById("ask");ask.hidden=false;ask.disabled=false;ask.style.opacity="1";ask.style.cursor="pointer";
- document.getElementById("message-area").hidden=true;
- document.getElementById("copy-status").textContent="";
+ const ask=document.getElementById("ask");
+ ask.disabled=false;
+ ask.style.cursor="pointer";
  ask.dataset.when=when;
- document.getElementById("demande").scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("copy-status").textContent="";
+ prepareRequest(when);
 });
+// The original button remains available for instructions already sent by email.
 document.getElementById("ask").addEventListener("click",()=>{
- const ask=document.getElementById("ask"),when=ask.dataset.when;if(!when)return;
+ const when=document.getElementById("ask").dataset.when;
+ if(when)prepareRequest(when);
+});
+function prepareRequest(when){
  document.getElementById("message-text").value="Bonjour Monsieur Roy,\n\nJe souhaite prendre ou déplacer un rendez-vous. Le créneau du "+when+" me conviendrait.\n\nBien cordialement,";
  document.getElementById("message-area").hidden=false;
- ask.hidden=true;
  requestAnimationFrame(()=>{
   const copy=document.getElementById("copy-message");
   copy.focus({preventScroll:true});
   const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({top:document.documentElement.scrollHeight,behavior:reduceMotion?"instant":"smooth"});
  });
-});
+}
 document.getElementById("copy-message").addEventListener("click",async()=>{
  const area=document.getElementById("message-text");area.focus();area.select();
  try{
