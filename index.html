@@ -35,7 +35,8 @@ header nav .nav-button:hover{background:#155048;text-decoration:none}
 #approche{padding-top:26px}
 @media(max-width:950px){#approche{padding-top:20px}}
 #approche-clinique{grid-column:1/-1}
-#approche-clinique>h2{margin-block-start:12px}
+#approche-clinique>h2{margin-block-start:12px;position:relative}
+#approche-clinique>h2::after{content:"";position:absolute;left:0;bottom:-12px;width:72px;height:5px;border-radius:999px;background:var(--accent);pointer-events:none}
 #approche-clinique>p{max-width:none}
 </style>
 </head>
