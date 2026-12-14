@@ -8,10 +8,44 @@
 header .nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:9px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.2;text-decoration:none}
 header .nav-button:hover{background:#155048;text-decoration:none}
 [hidden]{display:none!important}.child-review{position:sticky;top:8px;z-index:2;margin-block:0 12px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.child-review button{min-height:44px;background:var(--accent);color:white;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}.child-review button:disabled{opacity:.55}
+
+.child-intake{margin:0 0 26px}.child-intake form{margin-top:20px}.child-fields{margin:0 0 18px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:10px;min-width:0}.child-fields legend{font-weight:700;padding:0 6px}.child-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.child-fields label{display:block;font-weight:600}.child-fields input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:8px 10px;min-height:44px;border:1px solid #718a87;border-radius:7px;background:#fff;color:var(--ink);font:inherit}.child-fields input:disabled{background:#eef1ef;color:#536568}.child-wide,.child-same{grid-column:1/-1}.child-fields .child-same{font-weight:500;display:flex;align-items:center;gap:8px}.child-same input{width:18px;height:18px;margin:0}.child-unlock{background:var(--accent);color:white;border:0;border-radius:9px;min-height:44px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}.child-intake-state{margin:8px 0 0}#child-slots-title:focus{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:520px){.child-fields-grid{grid-template-columns:1fr}}
 </style></head><body id="haut">
 <main class="wrap"><h1>Mes disponibilités</h1>
 <div class="notice" id="single-mode-note">Cliquez sur un créneau rose pour préparer une demande de rendez-vous ou de déplacement. <strong>Le créneau n’est réservé qu’après confirmation du cabinet.</strong></div>
-<div class="notice" id="child-note" hidden><strong>Consultation enfants : plusieurs rendez-vous</strong><br>Cliquez sur les créneaux roses qui vous conviennent. Un deuxième clic retire un créneau. Aucun créneau n’est réservé avant confirmation du cabinet.</div>
+<div class="notice" id="child-note" hidden><strong>Consultation enfants</strong><br>Une fois les renseignements complétés, choisissez les créneaux roses qui vous conviennent. Un deuxième clic retire un créneau. Aucun créneau n’est réservé avant confirmation du cabinet.</div>
+<section class="child-intake request" id="child-intake" aria-labelledby="child-intake-title" hidden>
+<h2 id="child-intake-title">1. Renseignements avant de choisir vos créneaux</h2>
+<p>Renseignez les informations administratives de votre enfant et de ses deux parents. Les créneaux s’afficheront une fois tous les champs obligatoires complétés.</p>
+<p class="hint">Le site n’enregistre ni n’envoie ces renseignements. Ils seront intégrés au message que vous pourrez copier. N’ajoutez aucun renseignement médical.</p>
+<form id="child-intake-form" autocomplete="off" novalidate>
+<fieldset class="child-fields" id="child-fields"><legend>Enfant</legend><div class="child-fields-grid">
+<label class="" for="child-first">Prénom<input id="child-first" data-child-field="first" type="text" maxlength="80" required></label>
+<label class="" for="child-last">Nom<input id="child-last" data-child-field="last" type="text" maxlength="80" required></label>
+<label class="" for="child-birth">Date de naissance<input id="child-birth" data-child-field="birth" type="date" required></label>
+<label class="child-wide" for="child-address">Adresse postale<input id="child-address" data-child-field="address" type="text" maxlength="240" required></label>
+</div></fieldset>
+<fieldset class="child-fields" id="parent-one-fields"><legend>Parent 1</legend><div class="child-fields-grid">
+<label class="" for="parent-one-first">Prénom<input id="parent-one-first" data-child-field="first" type="text" maxlength="80" required></label>
+<label class="" for="parent-one-last">Nom<input id="parent-one-last" data-child-field="last" type="text" maxlength="80" required></label>
+<label class="" for="parent-one-birth">Date de naissance<input id="parent-one-birth" data-child-field="birth" type="date" required></label>
+<label class="child-same"><input type="checkbox" id="parent-one-same-address"> Même adresse que l’enfant</label>
+<label class="child-wide" for="parent-one-address">Adresse postale<input id="parent-one-address" data-child-field="address" type="text" maxlength="240" required aria-describedby="parent-one-same-address-help"></label><span id="parent-one-same-address-help" hidden>L’adresse n’est pas à répéter si c’est celle de l’enfant.</span>
+<label class="" for="parent-one-job">Profession<input id="parent-one-job" data-child-field="job" type="text" maxlength="120" required></label>
+</div></fieldset>
+<fieldset class="child-fields" id="parent-two-fields"><legend>Parent 2</legend><div class="child-fields-grid">
+<label class="" for="parent-two-first">Prénom<input id="parent-two-first" data-child-field="first" type="text" maxlength="80" required></label>
+<label class="" for="parent-two-last">Nom<input id="parent-two-last" data-child-field="last" type="text" maxlength="80" required></label>
+<label class="" for="parent-two-birth">Date de naissance<input id="parent-two-birth" data-child-field="birth" type="date" required></label>
+<label class="child-same"><input type="checkbox" id="parent-two-same-address"> Même adresse que l’enfant</label>
+<label class="child-wide" for="parent-two-address">Adresse postale<input id="parent-two-address" data-child-field="address" type="text" maxlength="240" required aria-describedby="parent-two-same-address-help"></label><span id="parent-two-same-address-help" hidden>L’adresse n’est pas à répéter si c’est celle de l’enfant.</span>
+<label class="" for="parent-two-job">Profession<input id="parent-two-job" data-child-field="job" type="text" maxlength="120" required></label>
+</div></fieldset>
+<button class="child-unlock" id="child-unlock" type="submit">Afficher les créneaux</button>
+<p class="hint child-intake-state" id="child-intake-state" role="status">Les créneaux sont masqués jusqu’à ce que les renseignements requis soient remplis.</p>
+</form>
+</section>
+<h2 id="child-slots-title" tabindex="-1" hidden>2. Choisissez vos créneaux</h2>
 <div class="child-review" id="child-review" hidden><span id="child-count" role="status">Aucun créneau sélectionné</span><button type="button" id="review-slots" disabled>Voir ma sélection</button></div>
 <div id="weeks" class="weeks"></div>
 <div class="request" id="demande"><h2>Votre demande de rendez-vous</h2><p id="choice">Aucun créneau sélectionné.</p><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="6" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><button id="copy-message" type="button" style="margin-top:10px;width:min(100%,360px);min-height:44px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message dans le mail réponse<br><strong style="overflow-wrap:anywhere">sroy.psychologue@gmail.com et envoyez-le.</strong></button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Collez ce message dans le courriel réponse sroy.psychologue@gmail.com <strong>et envoyez-le.</strong></p></div></div>
@@ -42,12 +76,96 @@ for(let w=0;w<4;w++){
 const childMode=new URLSearchParams(location.search).get("mode")==="enfants";
 const chosen=new Map();
 const el=id=>document.getElementById(id);
+let childUnlocked=false;
+let childReady=()=>true;
+
+function renderChildRequest(){
+ const times=[...chosen].sort(([a],[b])=>a.localeCompare(b)).map(([,value])=>value);
+ const ready=childUnlocked&&childReady();
+ const count=ready?times.length:0;
+ el("child-count").textContent=count?(count+" créneau"+(count===1?" sélectionné":"x sélectionnés")):"Aucun créneau sélectionné";
+ el("review-slots").disabled=!count;
+ el("choice").textContent=count?"Créneaux souhaités : "+times.join(" ; ")+".":"Aucun créneau sélectionné.";
+ el("message-area").hidden=!count;
+ el("copy-status").textContent="";
+ if(!count){
+  el("message-text").value="";
+  return;
+ }
+ const get=(group,field)=>el(group+"-"+field).value.trim();
+ const birth=(group)=>get(group,"birth").split("-").reverse().join("/");
+ const address=(group)=>el(group+"-same-address")?.checked?get("child","address"):get(group,"address");
+ const fields=(group,title,withJob)=>[
+  title+" :",
+  "Prénom et nom : "+get(group,"first")+" "+get(group,"last"),
+  "Date de naissance : "+birth(group),
+  "Adresse : "+address(group),
+  ...(withJob?["Profession : "+get(group,"job")]:[])
+ ].join("\n");
+ const details=[fields("child","Enfant",false),fields("parent-one","Parent 1",true),fields("parent-two","Parent 2",true)];
+ el("message-text").value=[
+  "Bonjour Monsieur Roy,",
+  "Je souhaite prendre rendez-vous pour mon enfant.",
+  details.join("\n\n"),
+  "Voici les créneaux qui me conviennent :\n"+times.map(t=>"• "+t).join("\n"),
+  "Bien cordialement,"
+ ].join("\n\n");
+}
+
 if(childMode){
+ const form=el("child-intake-form");
+ const panel=el("child-intake");
+ const today=fmt(new Date());
+ form.querySelectorAll('input[type="date"]').forEach(input=>{input.max=today});
  el("single-mode-note").hidden=true;
  el("child-note").hidden=false;
- el("child-review").hidden=false;
+ panel.hidden=false;
+ function refreshChildFields(){
+  for(const name of ["parent-one","parent-two"]){
+   const input=el(name+"-address");
+   const same=el(name+"-same-address").checked;
+   input.disabled=same;
+   input.required=!same;
+  }
+  form.querySelectorAll('input[type="text"]').forEach(input=>{
+   input.setCustomValidity(!input.matches(":disabled")&&input.required&&!input.value.trim()?"Merci de renseigner ce champ.":"");
+  });
+ }
+ childReady=()=>form.checkValidity();
+ function showChildSlots(show){
+  childUnlocked=show;
+  container.hidden=!show;
+  el("child-slots-title").hidden=!show;
+  el("child-review").hidden=!show;
+  el("demande").hidden=!show;
+  el("child-intake-state").textContent=show
+   ?"Renseignements complets. Vous pouvez choisir vos créneaux."
+   :"Les créneaux sont masqués jusqu’à ce que les renseignements requis soient remplis.";
+  renderChildRequest();
+ }
+ const refresh=()=>{
+  refreshChildFields();
+  if(childUnlocked&&!childReady())showChildSlots(false);
+  else if(childUnlocked)renderChildRequest();
+ };
+ refreshChildFields();
+ showChildSlots(false);
+ form.addEventListener("input",refresh);
+ form.addEventListener("change",refresh);
+ form.addEventListener("submit",event=>{
+  event.preventDefault();
+  refreshChildFields();
+  if(!form.reportValidity()){
+   showChildSlots(false);
+   return;
+  }
+  showChildSlots(true);
+  const title=el("child-slots-title");
+  title.focus({preventScroll:true});
+  title.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ });
  el("review-slots").addEventListener("click",()=>{
-  if(!chosen.size)return;
+  if(!childUnlocked||!childReady()||!chosen.size)return;
   el("demande").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   el("copy-message").focus({preventScroll:true});
  });
@@ -55,19 +173,13 @@ if(childMode){
 container.addEventListener("click",ev=>{
  const btn=ev.target.closest("button.slot");if(!btn)return;
  if(childMode){
+  if(!childUnlocked||!childReady())return;
   const key=btn.dataset.date+"T"+btn.dataset.time;
   if(chosen.has(key))chosen.delete(key);
   else chosen.set(key,label(new Date(btn.dataset.date+"T12:00:00"))+" à "+btn.dataset.time);
   btn.setAttribute("aria-pressed",String(chosen.has(key)));
   btn.textContent=(chosen.has(key)?"✓ Sélectionné · ":"Libre · ")+btn.dataset.time;
-  const times=[...chosen].sort(([a],[b])=>a.localeCompare(b)).map(([,v])=>v);
-  const n=times.length;
-  el("child-count").textContent=n?(n+" créneau"+(n===1?" sélectionné":"x sélectionnés")):"Aucun créneau sélectionné";
-  el("review-slots").disabled=!n;
-  el("choice").textContent=n?"Créneaux souhaités : "+times.join(" ; ")+".":"Aucun créneau sélectionné.";
-  el("message-area").hidden=!n;
-  el("copy-status").textContent="";
-  el("message-text").value=n?"Bonjour Monsieur Roy,\n\nJe souhaite prendre rendez-vous pour mon enfant. Voici les créneaux qui me conviennent :\n"+times.map(t=>"• "+t).join("\n")+"\n\nBien cordialement,":"";
+  renderChildRequest();
   return;
  }
  container.querySelectorAll("button.slot").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
@@ -87,6 +199,7 @@ function prepareRequest(when){
  });
 }
 document.getElementById("copy-message").addEventListener("click",async()=>{
+ if(childMode&&(!childUnlocked||!childReady()||!chosen.size))return;
  const area=document.getElementById("message-text");area.focus();area.select();
  try{
   await navigator.clipboard.writeText(area.value);
