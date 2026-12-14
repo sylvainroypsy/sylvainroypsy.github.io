@@ -10,8 +10,17 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 [hidden]{display:none!important}.child-review{position:sticky;top:8px;z-index:2;margin-block:0 12px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.child-review button{min-height:44px;background:var(--accent);color:white;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}.child-review button:disabled{opacity:.55}
 
 .child-intake{margin:0 0 26px}.child-intake form{margin-top:20px}.child-fields{margin:0 0 18px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:10px;min-width:0}.child-fields legend{font-weight:700;padding:0 6px}.child-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.child-fields label{display:block;font-weight:600}.child-fields input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:8px 10px;min-height:44px;border:1px solid #718a87;border-radius:7px;background:#fff;color:var(--ink);font:inherit}.child-fields input:disabled{background:#eef1ef;color:#536568}.child-wide,.child-same{grid-column:1/-1}.child-fields .child-same{font-weight:500;display:flex;align-items:center;gap:8px}.child-same input{width:18px;height:18px;margin:0}.child-unlock{background:var(--accent);color:white;border:0;border-radius:9px;min-height:44px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}.child-intake-state{margin:8px 0 0}#child-slots-title:focus{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:520px){.child-fields-grid{grid-template-columns:1fr}}
+.patient-gate{min-width:0;width:fit-content;max-width:100%;margin:12px 0 20px;padding:10px 12px 12px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb}.patient-gate legend{padding:0 6px;font-weight:700;color:var(--accent)}.patient-choices{display:flex;flex-wrap:wrap;gap:8px}.patient-choices label,.patient-next a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 12px;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.patient-choices input{width:16px;height:16px;margin:0;accent-color:#173f39}.patient-next{margin-top:10px}.patient-next a{text-decoration:none}.patient-next a:hover{background:#155048}.patient-choices label:focus-within,.patient-next a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style></head><body id="haut">
 <main class="wrap"><h1>Mes disponibilités</h1>
+<fieldset class="patient-gate" id="patient-gate" hidden>
+<legend>Êtes-vous déjà patient du cabinet ?</legend>
+<div class="patient-choices"><label><input id="patient-yes" type="radio" name="patient-status" value="oui"> Oui</label><label><input id="patient-no" type="radio" name="patient-status" value="non"> Non</label></div>
+<div class="patient-next" id="patient-next" hidden><a href="index.html#dispositifs">Choisir mon dispositif</a></div>
+</fieldset>
+<noscript><p class="notice">Activez JavaScript pour voir les disponibilités, ou <a href="index.html#dispositifs">consultez les dispositifs</a>.</p></noscript>
+<div id="booking-flow" hidden>
+<p class="notice" id="device-reminder" hidden>Joignez à votre courriel les renseignements demandés pour votre dispositif.</p>
 <div class="notice" id="single-mode-note">Cliquez sur un créneau rose pour préparer une demande de rendez-vous ou de déplacement.<br><strong>Le créneau n’est réservé qu’après confirmation du cabinet.</strong></div>
 <div class="notice" id="child-note" hidden><strong>Consultation enfants</strong><br>Une fois les renseignements complétés, choisissez les créneaux roses qui vous conviennent. Aucun créneau n’est réservé avant confirmation du cabinet.</div>
 <section class="child-intake request" id="child-intake" aria-labelledby="child-intake-title" hidden>
@@ -49,7 +58,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 <div class="child-review" id="child-review" hidden><span id="child-count" role="status">Aucun créneau sélectionné</span><button type="button" id="review-slots" disabled>Voir ma sélection</button></div>
 <div id="weeks" class="weeks"></div>
 <div class="request" id="demande"><h2>Votre demande de rendez-vous</h2><p id="choice">Aucun créneau sélectionné.</p><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="6" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><p class="hint" id="child-message-help" hidden>Ce message est généré automatiquement. En cas de difficulté, contactez mon secrétariat au <span style="white-space:nowrap">04 76 94 92 87</span>.</p><button id="copy-message" type="button" style="margin-top:10px;width:min(100%,360px);min-height:44px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message dans le mail réponse<br><strong style="overflow-wrap:anywhere">sroy.psychologue@gmail.com et envoyez-le.</strong></button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Collez ce message dans le courriel réponse sroy.psychologue@gmail.com <strong>et envoyez-le.</strong></p></div></div>
-<p class="hint">Planning anonymisé. Disponibilités du 14/12/2026 au 09/01/2027 mises à jour le 14/12/2026 à 11:04. Les disponibilités peuvent évoluer.</p></main>
+<p class="hint">Planning anonymisé. Disponibilités du 14/12/2026 au 09/01/2027 mises à jour le 14/12/2026 à 11:04. Les disponibilités peuvent évoluer.</p></div></main>
 <script>
 "use strict";
 const data={"2026-12-14":{"free":[],"full":false},"2026-12-15":{"free":[],"full":false},"2026-12-16":{"free":[],"full":false},"2026-12-17":{"free":[],"full":false},"2026-12-18":{"free":[],"full":false},"2026-12-19":{"free":["09:00","10:30","12:30","14:00"],"full":false},"2026-12-21":{"free":["17:00","18:30"],"full":false},"2026-12-22":{"free":["12:30","14:00","17:00","18:30"],"full":false},"2026-12-23":{"free":["09:00","10:30","12:30","15:30","17:00","18:30"],"full":false},"2026-12-24":{"free":["09:00","10:30"],"full":false},"2026-12-25":{"free":[],"full":false},"2026-12-26":{"free":[],"full":false},"2026-12-28":{"free":["09:00","10:30","15:30","17:00","18:30"],"full":false},"2026-12-29":{"free":["09:00","10:30","12:30","14:00","15:30","17:00","18:30"],"full":false},"2026-12-30":{"free":["09:00","10:30","12:30","14:00","15:30","17:00","18:30"],"full":false},"2026-12-31":{"free":[],"full":false},"2027-01-01":{"free":[],"full":false},"2027-01-02":{"free":[],"full":false},"2027-01-04":{"free":["09:00","10:30","15:30","17:00","18:30"],"full":false},"2027-01-05":{"free":["09:00","10:30","12:30","14:00","15:30","17:00","18:30"],"full":false},"2027-01-06":{"free":["09:00","10:30","12:30","14:00","15:30"],"full":false},"2027-01-07":{"free":["09:00","10:30","14:00","15:30","17:00","18:30"],"full":false},"2027-01-08":{"free":["09:00","10:30","17:00","18:30"],"full":false},"2027-01-09":{"free":["09:00","10:30","12:30","14:00","15:30","17:00","18:30"],"full":false}};
@@ -73,9 +82,20 @@ for(let w=0;w<4;w++){
  }
  week.appendChild(daysEl);container.appendChild(week)
 }
-const childMode=new URLSearchParams(location.search).get("mode")==="enfants";
+const params=new URLSearchParams(location.search);
+const childMode=params.get("mode")==="enfants";
+const deviceChosen=["msp","spe","hors-dispositif"].includes(params.get("dispositif"));
 const chosen=new Map();
 const el=id=>document.getElementById(id);
+function updatePatientAccess(){
+ const showQuestion=!childMode&&!deviceChosen;
+ el("patient-gate").hidden=!showQuestion;
+ el("patient-next").hidden=!showQuestion||!el("patient-no").checked;
+ el("booking-flow").hidden=showQuestion&&!el("patient-yes").checked;
+ el("device-reminder").hidden=childMode||!deviceChosen;
+}
+el("patient-gate").addEventListener("change",updatePatientAccess);
+updatePatientAccess();
 let childUnlocked=false;
 let childReady=()=>true;
 
