@@ -13,6 +13,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 .patient-gate{min-width:0;width:fit-content;max-width:100%;margin:12px 0 20px;padding:10px 12px 12px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb}.patient-gate legend{padding:0 6px;font-weight:700;color:var(--accent)}.patient-choices{display:flex;flex-wrap:wrap;gap:8px}.patient-choices label,.patient-next a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 12px;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.patient-choices input{width:16px;height:16px;margin:0;accent-color:#173f39}.patient-next{margin-top:10px}.patient-next a{text-decoration:none}.patient-next a:hover{background:#155048}.patient-choices label:focus-within,.patient-next a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style></head><body id="haut">
 <main class="wrap"><h1>Mes disponibilités</h1>
+<p class="notice" id="child-mode-paused" hidden>Le choix en ligne de plusieurs créneaux pour un enfant est temporairement indisponible. <a href="index.html#dispositifs">Consulter les dispositifs du cabinet</a>.</p>
 <fieldset class="patient-gate" id="patient-gate" hidden>
 <legend>Êtes-vous déjà patient du cabinet ?</legend>
 <div class="patient-choices"><label><input id="patient-yes" type="radio" name="patient-status" value="oui"> Oui</label><label><input id="patient-no" type="radio" name="patient-status" value="non"> Non</label></div>
@@ -84,11 +85,20 @@ for(let w=0;w<4;w++){
  week.appendChild(daysEl);container.appendChild(week)
 }
 const params=new URLSearchParams(location.search);
-const childMode=params.get("mode")==="enfants";
+const childModeEnabled=false;
+const childModeRequested=params.get("mode")==="enfants";
+const childMode=childModeEnabled&&childModeRequested;
+const childModePaused=!childModeEnabled&&childModeRequested;
 const deviceChosen=["msp","spe","hors-dispositif"].includes(params.get("dispositif"));
 const chosen=new Map();
 const el=id=>document.getElementById(id);
 function updatePatientAccess(){
+ if(childModePaused){
+  el("child-mode-paused").hidden=false;
+  el("patient-gate").hidden=true;
+  el("booking-flow").hidden=true;
+  return;
+ }
  const showQuestion=!childMode&&!deviceChosen;
  el("patient-gate").hidden=!showQuestion;
  el("patient-next").hidden=!showQuestion||!el("patient-no").checked;
