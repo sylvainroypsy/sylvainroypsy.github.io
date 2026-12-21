@@ -10,7 +10,7 @@
 .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:"copy portrait" "actions actions" "notice notice";column-gap:48px;align-items:start}
 .hero-copy{grid-area:copy;min-width:0}
 .portrait{grid-area:portrait;display:block;width:210px;height:auto;margin-top:.625rem;border-radius:16px;justify-self:end}
-.hero-notice{grid-area:notice;max-width:none;background:#f4ded1;border:1px solid #d5aa94;border-radius:10px;padding:12px 16px;margin:12px 0 0;color:#69583f;font-size:1rem}
+.hero-notice{grid-area:notice;max-width:none;background:#aa4d2b;border:1px solid #d5aa94;border-radius:10px;padding:12px 16px;margin:12px 0 0;color:#fff;font-size:1rem}
 .hero-layout>.hero-actions{grid-area:actions}
 @media(max-width:700px){.hero-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "actions" "notice" "portrait";column-gap:0}.portrait{width:165px;margin-top:30px;justify-self:start}.hero-notice{margin-top:18px}}
 .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}.hero-actions .button{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:8px 10px;margin:0;font-size:.95rem;line-height:1.18;box-shadow:0 7px 18px #20675f30;transition:background .18s ease,transform .18s ease}.hero-actions .button:hover{background:#155048;transform:translateY(-2px)}@media(max-width:580px){.hero-actions .button{min-height:52px;padding:7px 8px;font-size:.9rem}}
@@ -59,7 +59,7 @@ main :is(h4,.eyebrow,.quick-links-title,.dispositif-title)::after{width:clamp(24
 main .hero-copy>h1::after{display:none}
 main .hero-actions>h2.quick-links-title::after,main .hero-actions .dispositif-actions>h2.dispositif-title::after{display:none}
 .hero-copy>h1>.heading-ornament{font-size:clamp(1.25rem,.95em,2.5rem)}
-#vos-observations>p,#nouveau-en-france>p{max-width:none}#nouveau-en-france>p{margin:0}#nouveau-en-france>.announcement-title{margin:0 0 .65rem;color:var(--ink);font-size:clamp(1.05rem,2vw,1.3rem)}main #nouveau-en-france>.announcement-title::after{width:clamp(24px,3vw,40px);height:3px;margin-block-start:6px}.hero-actions .button.announcement-action{background:#aa4d2b}.hero-actions .button.announcement-action:hover{background:#8c3d21}
+#vos-observations>p,#nouveau-en-france>p{max-width:none}#nouveau-en-france>p{margin:0}#nouveau-en-france>.announcement-title{margin:0 0 .65rem;color:#fff;font-size:clamp(1.05rem,2vw,1.3rem)}main #nouveau-en-france>.announcement-title::after{width:clamp(24px,3vw,40px);height:3px;margin-block-start:6px;background:currentColor}.hero-actions .button.announcement-action{background:#aa4d2b}.hero-actions .button.announcement-action:hover{background:#8c3d21}
 #vos-observations>.feedback-title{margin:1rem 0 .65rem;color:var(--ink);font-size:clamp(1.05rem,2vw,1.3rem)}main #vos-observations>.feedback-title::after{width:clamp(24px,3vw,40px);height:3px;margin-block-start:6px}
 @media(min-width:951px){#nouveau-en-france{scroll-margin-top:max(0px,calc(53svh - 100px))}}
 .block-top-action{display:flex;justify-content:flex-end;margin-block-start:8px}.block-top-action .block-back-to-top{flex:0 0 44px;width:44px;height:44px;margin:0}
