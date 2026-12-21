@@ -1,0 +1,72 @@
+/* Gabarit commun, repris du bloc « Une approche clinique attentive à chaque situation ». */
+main.wrap,
+main .wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (max-width: 600px) {
+  main.wrap,
+  main .wrap { padding-inline: 16px; }
+}
+main h1,
+main h2,
+main h3 {
+  line-height: 1.22;
+  letter-spacing: -.025em;
+}
+main h1 {
+  font-size: clamp(1.89rem, 4.05vw, 3.51rem);
+  max-width: 850px;
+}
+main > .hero:not(:has(.hero-copy)) {
+  padding-block: clamp(20px, 3vw, 32px);
+}
+main > .hero:not(:has(.hero-copy)) h1 { margin-block: 0; }
+main h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); }
+main .card,
+main .request,
+main .week {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #24382e09;
+  min-width: 0;
+}
+main .card,
+main .request { padding: 28px; }
+@media (max-width: 600px) {
+  main .card,
+  main .request { padding: 20px; }
+}
+main .card > h2,
+main .request > h2 { margin: 12px 0 .83em; }
+main .card > h3 { font-size: 1.38rem; margin: 0 0 12px; }
+main .card > p,
+main .request > p {
+  max-width: none;
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}
+main .card h2::after,
+main .card h3::after,
+main .request > h2::after {
+  content: "";
+  display: block;
+  width: clamp(34px, 5vw, 72px);
+  height: 4px;
+  margin-block-start: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+main.wrap > h1 { margin: 0 0 20px; }
+main.wrap > h1::after {
+  content: "";
+  display: block;
+  width: clamp(34px, 5vw, 72px);
+  height: 4px;
+  margin-block-start: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+main .request > p:not(.hint) { font-size: 17px; line-height: 1.65; }
