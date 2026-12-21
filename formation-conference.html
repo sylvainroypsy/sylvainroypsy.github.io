@@ -27,6 +27,7 @@ nav{display:flex;flex-wrap:wrap;gap:3px 18px}nav a{font-size:.91rem;text-decorat
 header nav{align-items:center}
 header nav .nav-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:9px;background:var(--accent);color:#fff;font-size:1.05rem;font-weight:700;line-height:1.2;text-decoration:none}
 header nav .nav-button:hover{background:#155048;text-decoration:none}
+.formation-list{display:block;list-style:none;padding-inline-start:24px}.formation-list>li+li{margin-top:16px}
 </style>
 <link rel="stylesheet" href="assets/site-header.css">
 </head>
@@ -38,21 +39,21 @@ header nav .nav-button:hover{background:#155048;text-decoration:none}
 <h1 id="titre">Formation et conférence</h1>
 <p class="lead">Mieux comprendre l’agression indirecte et ses liens avec le climat scolaire au collège.</p>
 </div></section>
-<div class="wrap section grid">
-<section class="card" aria-labelledby="agression">
+<ul class="wrap section formation-list" role="list">
+<li class="card" aria-labelledby="agression">
 <h2 id="agression">Prévenir l’agression indirecte au collège</h2>
 <p>L’agression indirecte passe notamment par l’exclusion, les rumeurs ou la mise à l’écart. Ce thème s’appuie sur ma thèse consacrée à ses liens avec le climat scolaire et à l’adaptation en France d’un programme québécois de prévention auprès d’élèves de sixième.</p>
 <p><a href="publications.html#publications">En savoir plus sur la thèse</a></p>
-</section>
-<section class="card" aria-labelledby="ia">
-<h2 id="ia">Penser et écrire avec l’IA</h2>
-<p>En cours de construction.</p>
-</section>
-<section class="card" aria-labelledby="tdah">
+</li>
+<li class="card" aria-labelledby="tdah">
 <h2 id="tdah">Conférence sur le TDAH</h2>
 <p>Comprendre le trouble du déficit de l’attention avec ou sans hyperactivité et ses répercussions au quotidien.</p>
-</section>
-</div>
+</li>
+<li class="card" aria-labelledby="ia">
+<h2 id="ia">Penser et écrire avec l’IA</h2>
+<p>En cours de construction.</p>
+</li>
+</ul>
 <section class="wrap intro" aria-labelledby="contact">
 <h2 id="contact">Échanger sur une intervention</h2>
 <p>Pour me présenter votre projet, indiquez le thème qui vous intéresse, le public concerné et votre contexte.</p>
