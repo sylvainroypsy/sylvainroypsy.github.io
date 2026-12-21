@@ -79,14 +79,14 @@ const hideWeek21=fmt(start)==="2026-12-21";
 const displayStart=hideWeek14||hideWeek21?add(start,7):start;
 let visibleWeek=0;
 let displayLast=null;
-for(let w=0;w<(hideWeek21?2:3);w++){
+for(let w=0;w<3;w++){
  const from=add(displayStart,w*7);
  if(hideWeek14&&w===2&&!Object.hasOwn(data,fmt(from)))continue;
  const week=document.createElement("section");week.className="week";week.setAttribute("aria-label","Semaine "+(++visibleWeek));
  const to=add(from,5),h=document.createElement("h2");h.textContent="Semaine du "+label(from)+" au "+label(to);week.appendChild(h);
  const daysEl=document.createElement("div");daysEl.className="days";
  for(let n=0;n<6;n++){
-  const d=add(from,n),day=fmt(d),closed=day>="2026-12-28"&&day<="2027-01-02",record=closed?{free:[],full:false}:(data[day]||{free:[],full:false}),cell=document.createElement("div");cell.className="day";
+  const d=add(from,n),day=fmt(d),closed=d.getDay()===6||(day>="2026-12-28"&&day<="2027-01-02"),record=closed?{free:[],full:false}:(data[day]||{free:[],full:false}),cell=document.createElement("div");cell.className="day";
   const title=document.createElement("h3");title.textContent=label(d);cell.appendChild(title);
   for(const time of record.free){if(fmt(d)==="2026-12-02"&&time==="15:30"){const gap=document.createElement("div");gap.style.height="36px";gap.setAttribute("aria-hidden","true");cell.appendChild(gap)}const btn=document.createElement("button");btn.className="slot";btn.type="button";btn.textContent="Libre · "+time;btn.dataset.date=fmt(d);btn.dataset.time=time;btn.setAttribute("aria-pressed","false");cell.appendChild(btn)}
   if(!record.free.length){const p=document.createElement("div");p.className="empty";p.textContent=record.full?"Complet":"Aucune disponibilité publiée";cell.appendChild(p)}
