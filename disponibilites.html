@@ -75,10 +75,11 @@ const label=d=>dayNames[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()];
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const container=document.getElementById("weeks");
 const hideWeek14=fmt(start)==="2026-12-14";
-const displayStart=hideWeek14?add(start,7):start;
+const hideWeek21=fmt(start)==="2026-12-21";
+const displayStart=hideWeek14||hideWeek21?add(start,7):start;
 let visibleWeek=0;
 let displayLast=null;
-for(let w=0;w<3;w++){
+for(let w=0;w<(hideWeek21?2:3);w++){
  const from=add(displayStart,w*7);
  if(hideWeek14&&w===2&&!Object.hasOwn(data,fmt(from)))continue;
  const week=document.createElement("section");week.className="week";week.setAttribute("aria-label","Semaine "+(++visibleWeek));
