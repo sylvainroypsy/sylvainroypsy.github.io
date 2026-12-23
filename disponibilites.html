@@ -78,7 +78,7 @@ const months=["janvier","février","mars","avril","mai","juin","juillet","août"
 const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const label=d=>dayNames[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()];
 function slotMode(d,time){
- if(fmt(d)==="2027-01-04")return {short:"Téléconsultation",detail:"téléconsultation uniquement"};
+ if(["2027-01-04","2027-01-05"].includes(fmt(d)))return {short:"Téléconsultation",detail:"téléconsultation uniquement"};
  if(fmt(d)<"2027-01-18")return null;
  const day=d.getDay();
  return day===3||(day===5&&time>="13:00")
