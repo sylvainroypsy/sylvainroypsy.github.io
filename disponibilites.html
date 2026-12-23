@@ -16,7 +16,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 </head><body id="haut">
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html">Sylvain Roy · Psychologue clinicien et chercheur associé</a><nav class="site-menu" aria-label="Navigation principale"><a href="/">Pratique clinique</a><a href="publications.html">Recherche et publications</a><a href="formation-conference.html">Formation et conférence</a></nav></div></header>
 <main class="wrap"><h1>Mes disponibilités</h1>
-<p class="hint">À partir du 18 janvier 2027, les consultations du lundi se font uniquement en téléconsultation.</p>
+<p class="hint">À partir du 18 janvier 2027, le mercredi est réservé aux consultations au cabinet. Les autres créneaux proposés sont uniquement en téléconsultation.</p>
 <p class="notice" id="child-mode-paused" hidden>Le choix en ligne de plusieurs créneaux pour un enfant est temporairement indisponible. <a href="index.html#dispositifs">Consulter les dispositifs du cabinet</a>.</p>
 <fieldset class="patient-gate" id="patient-gate" hidden>
 <legend>Êtes-vous déjà patient du cabinet ?</legend>
@@ -73,9 +73,20 @@ const dayNames=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi
 const months=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const label=d=>dayNames[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()];
-const videoOnly=d=>d.getDay()===1&&fmt(d)>="2027-01-18";
-const slotText=(d,time,selected=false)=>(selected?"✓ Sélectionné · ":"Libre · ")+time+(videoOnly(d)?" · Visio uniquement":"");
-const slotWhen=(d,time)=>label(d)+" à "+time+(videoOnly(d)?" (téléconsultation uniquement)":"");
+function slotMode(d){
+ if(fmt(d)<"2027-01-18")return null;
+ return d.getDay()===3
+  ?{short:"Cabinet uniquement",detail:"au cabinet uniquement"}
+  :{short:"Visio uniquement",detail:"téléconsultation uniquement"};
+}
+const slotText=(d,time,selected=false)=>{
+ const mode=slotMode(d);
+ return (selected?"✓ Sélectionné · ":"Libre · ")+time+(mode?" · "+mode.short:"");
+};
+const slotWhen=(d,time)=>{
+ const mode=slotMode(d);
+ return label(d)+" à "+time+(mode?" ("+mode.detail+")":"");
+};
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const container=document.getElementById("weeks");
 const hideWeek14=fmt(start)==="2026-12-14";
