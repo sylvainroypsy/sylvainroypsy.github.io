@@ -18,11 +18,6 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html">Sylvain Roy · Psychologue clinicien et chercheur associé</a><nav class="site-menu" aria-label="Navigation principale"><a href="/">Pratique clinique</a><a href="publications.html">Recherche et publications</a><a href="formation-conference.html">Formation et conférence</a></nav></div></header>
 <main class="wrap"><h1>Mes disponibilités</h1>
 <p class="notice" id="child-mode-paused" hidden>Le choix en ligne de plusieurs créneaux pour un enfant est temporairement indisponible. <a href="index.html#dispositifs">Consulter les dispositifs du cabinet</a>.</p>
-<fieldset class="patient-gate" id="patient-gate" hidden>
-<legend>Êtes-vous déjà patient du cabinet ?</legend>
-<div class="patient-choices"><label><input id="patient-yes" type="radio" name="patient-status" value="oui"> Oui</label><label><input id="patient-no" type="radio" name="patient-status" value="non"> Non</label></div>
-<div class="patient-next" id="patient-next" hidden><a href="index.html#dispositifs">Choisir mon dispositif</a></div>
-</fieldset>
 <noscript><p class="notice">Activez JavaScript pour voir les disponibilités, ou <a href="index.html#dispositifs">consultez les dispositifs</a>.</p></noscript>
 <div id="booking-flow" hidden>
 <p class="notice" id="device-reminder" hidden>Joignez à votre courriel les renseignements demandés pour votre dispositif.</p>
@@ -139,17 +134,12 @@ const el=id=>document.getElementById(id);
 function updatePatientAccess(){
  if(childModePaused){
   el("child-mode-paused").hidden=false;
-  el("patient-gate").hidden=true;
   el("booking-flow").hidden=true;
   return;
  }
- const showQuestion=!childMode&&!deviceChosen;
- el("patient-gate").hidden=!showQuestion;
- el("patient-next").hidden=!showQuestion||!el("patient-no").checked;
- el("booking-flow").hidden=showQuestion&&!el("patient-yes").checked;
+ el("booking-flow").hidden=false;
  el("device-reminder").hidden=childMode||!deviceChosen;
 }
-el("patient-gate").addEventListener("change",updatePatientAccess);
 updatePatientAccess();
 if(deviceChosen)el("request-device").value=params.get("dispositif");
 let selectedSlot=null;
