@@ -16,6 +16,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 </head><body id="haut">
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html">Sylvain Roy · Psychologue clinicien et chercheur associé</a><nav class="site-menu" aria-label="Navigation principale"><a href="/">Pratique clinique</a><a href="publications.html">Recherche et publications</a><a href="formation-conference.html">Formation et conférence</a></nav></div></header>
 <main class="wrap"><h1>Mes disponibilités</h1>
+<p class="hint">À partir du 18 janvier 2027, les consultations du lundi se font uniquement en téléconsultation.</p>
 <p class="notice" id="child-mode-paused" hidden>Le choix en ligne de plusieurs créneaux pour un enfant est temporairement indisponible. <a href="index.html#dispositifs">Consulter les dispositifs du cabinet</a>.</p>
 <fieldset class="patient-gate" id="patient-gate" hidden>
 <legend>Êtes-vous déjà patient du cabinet ?</legend>
@@ -72,6 +73,9 @@ const dayNames=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi
 const months=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const label=d=>dayNames[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()];
+const videoOnly=d=>d.getDay()===1&&fmt(d)>="2027-01-18";
+const slotText=(d,time,selected=false)=>(selected?"✓ Sélectionné · ":"Libre · ")+time+(videoOnly(d)?" · Visio uniquement":"");
+const slotWhen=(d,time)=>label(d)+" à "+time+(videoOnly(d)?" (téléconsultation uniquement)":"");
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const container=document.getElementById("weeks");
 const hideWeek14=fmt(start)==="2026-12-14";
@@ -88,7 +92,7 @@ for(let w=0;w<3;w++){
  for(let n=0;n<6;n++){
   const d=add(from,n),day=fmt(d),closed=(d.getDay()===6&&day<"2027-01-04")||(d.getDay()===4&&day>="2027-01-04")||(day>="2026-12-28"&&day<="2027-01-02"),record=closed?{free:[],full:false}:(data[day]||{free:[],full:false}),cell=document.createElement("div");cell.className="day";
   const title=document.createElement("h3");title.textContent=label(d);cell.appendChild(title);
-  for(const time of record.free){if(fmt(d)==="2026-12-02"&&time==="15:30"){const gap=document.createElement("div");gap.style.height="36px";gap.setAttribute("aria-hidden","true");cell.appendChild(gap)}const btn=document.createElement("button");btn.className="slot";btn.type="button";btn.textContent="Libre · "+time;btn.dataset.date=fmt(d);btn.dataset.time=time;btn.setAttribute("aria-pressed","false");cell.appendChild(btn)}
+  for(const time of record.free){if(fmt(d)==="2026-12-02"&&time==="15:30"){const gap=document.createElement("div");gap.style.height="36px";gap.setAttribute("aria-hidden","true");cell.appendChild(gap)}const btn=document.createElement("button");btn.className="slot";btn.type="button";btn.textContent=slotText(d,time);btn.dataset.date=fmt(d);btn.dataset.time=time;btn.setAttribute("aria-pressed","false");cell.appendChild(btn)}
   if(!record.free.length){const p=document.createElement("div");p.className="empty";p.textContent=record.full?"Complet":"Aucune disponibilité publiée";cell.appendChild(p)}
   daysEl.appendChild(cell)
  }
@@ -222,18 +226,18 @@ if(childMode){
 }
 container.addEventListener("click",ev=>{
  const btn=ev.target.closest("button.slot");if(!btn)return;
+ const d=new Date(btn.dataset.date+"T12:00:00"),when=slotWhen(d,btn.dataset.time);
  if(childMode){
   if(!childUnlocked||!childReady())return;
   const key=btn.dataset.date+"T"+btn.dataset.time;
   if(chosen.has(key))chosen.delete(key);
-  else chosen.set(key,label(new Date(btn.dataset.date+"T12:00:00"))+" à "+btn.dataset.time);
+  else chosen.set(key,when);
   btn.setAttribute("aria-pressed",String(chosen.has(key)));
-  btn.textContent=(chosen.has(key)?"✓ Sélectionné · ":"Libre · ")+btn.dataset.time;
+  btn.textContent=slotText(d,btn.dataset.time,chosen.has(key));
   renderChildRequest();
   return;
  }
  container.querySelectorAll("button.slot").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
- const d=new Date(btn.dataset.date+"T12:00:00"),when=label(d)+" à "+btn.dataset.time;
  document.getElementById("choice").textContent="Créneau souhaité : "+when;
  document.getElementById("copy-status").textContent="";
  prepareRequest(when);
