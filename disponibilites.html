@@ -11,6 +11,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 
 .child-intake{margin:0 0 26px}.child-intake form{margin-top:20px}.child-fields{margin:0 0 18px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:10px;min-width:0}.child-fields legend{font-weight:700;padding:0 6px}.child-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.child-fields label{display:block;font-weight:600}.child-fields input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:8px 10px;min-height:44px;border:1px solid #718a87;border-radius:7px;background:#fff;color:var(--ink);font:inherit}.child-fields input:disabled{background:#eef1ef;color:#536568}.child-wide,.child-same{grid-column:1/-1}.child-fields .child-same{font-weight:500;display:flex;align-items:center;gap:8px}.child-same input{width:18px;height:18px;margin:0}.child-unlock{background:var(--accent);color:white;border:0;border-radius:9px;min-height:44px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}.child-intake-state{margin:8px 0 0}#child-slots-title:focus{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:520px){.child-fields-grid{grid-template-columns:1fr}}
 .patient-gate{min-width:0;width:fit-content;max-width:100%;margin:12px 0 20px;padding:10px 12px 12px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb}.patient-gate legend{padding:0 6px;font-weight:700;color:var(--accent)}.patient-choices{display:flex;flex-wrap:wrap;gap:8px}.patient-choices label,.patient-next a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 12px;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.patient-choices input{width:16px;height:16px;margin:0;accent-color:#173f39}.patient-next{margin-top:10px}.patient-next a{text-decoration:none}.patient-next a:hover{background:#155048}.patient-choices label:focus-within,.patient-next a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#request-fields{border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:12px 0 16px;background:#e5f1eb}#request-fields legend{font-weight:700;color:var(--accent);padding:0 6px}.request-fields-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.request-fields-grid label{display:block;font-weight:600}.request-fields-grid select{display:block;width:100%;margin-top:5px;padding:10px 8px;min-height:44px;border:1px solid #718a87;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.request-fields-grid select:disabled{background:#eef1ef;color:#536568}#request-requirements{margin:10px 0 0;font-weight:600;color:var(--accent)}@media(max-width:680px){.request-fields-grid{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="assets/site-header.css">
 <link rel="stylesheet" href="assets/site-layout.css">
 </head><body id="haut">
@@ -63,7 +64,16 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 <h2 id="child-slots-title" tabindex="-1" hidden>2. Choisissez vos créneaux</h2>
 <div class="child-review" id="child-review" hidden><span id="child-count" role="status">Aucun créneau sélectionné</span><button type="button" id="review-slots" disabled>Voir ma sélection</button></div>
 <div id="weeks" class="weeks"></div>
-<div class="request" id="demande"><h2>Votre demande de rendez-vous</h2><p id="choice">Aucun créneau sélectionné.</p><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="6" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><p class="hint" id="child-message-help" hidden>Ce message est généré automatiquement. En cas de difficulté, contactez mon secrétariat au <span style="white-space:nowrap">04 76 94 92 87</span>.</p><button id="copy-message" type="button" style="margin-top:10px;width:min(100%,360px);min-height:44px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message dans le mail réponse<br><strong style="overflow-wrap:anywhere">sroy.psychologue@gmail.com et envoyez-le.</strong></button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Collez ce message dans le courriel réponse sroy.psychologue@gmail.com <strong>et envoyez-le.</strong></p></div></div>
+<div class="request" id="demande"><h2>Votre demande de rendez-vous</h2><p id="choice">Aucun créneau sélectionné.</p>
+<fieldset id="request-fields" hidden>
+<legend>Informations obligatoires</legend>
+<div class="request-fields-grid">
+<label for="request-device">Dispositif<select id="request-device" required><option value="">Choisir…</option><option value="msp">Mon soutien psy</option><option value="spe">Santé Psy Étudiant</option><option value="hors-dispositif">Hors dispositif</option></select></label>
+<label for="request-kind">Type de rendez-vous<select id="request-kind" required><option value="">Choisir…</option><option value="first">Premier rendez-vous</option><option value="followup">Suivi</option></select></label>
+<label for="request-mode">Modalité<select id="request-mode" required><option value="">Choisir…</option><option value="cabinet">Au cabinet (présentiel)</option><option value="visio">En téléconsultation</option></select></label>
+</div>
+<p id="request-requirements" role="status" aria-live="polite">Complétez les trois choix pour préparer votre message.</p>
+</fieldset><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="6" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><p class="hint" id="child-message-help" hidden>Ce message est généré automatiquement. En cas de difficulté, contactez mon secrétariat au <span style="white-space:nowrap">04 76 94 92 87</span>.</p><button id="copy-message" type="button" style="margin-top:10px;width:min(100%,360px);min-height:44px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message dans le mail réponse<br><strong style="overflow-wrap:anywhere">sroy.psychologue@gmail.com et envoyez-le.</strong></button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Collez ce message dans le courriel réponse sroy.psychologue@gmail.com <strong>et envoyez-le.</strong></p></div></div>
 <p class="hint">Planning anonymisé. Disponibilités du 21/12/2026 au 16/01/2027 mises à jour le 23/12/2026 à 07:04. Les disponibilités peuvent évoluer.</p></div></main>
 <script>
 "use strict";
@@ -141,6 +151,45 @@ function updatePatientAccess(){
 }
 el("patient-gate").addEventListener("change",updatePatientAccess);
 updatePatientAccess();
+if(deviceChosen)el("request-device").value=params.get("dispositif");
+let selectedSlot=null;
+const deviceLabels={msp:"Mon soutien psy",spe:"Santé Psy Étudiant","hors-dispositif":"Hors dispositif"};
+const kindLabels={first:"Premier rendez-vous",followup:"Suivi"};
+const modeLabels={cabinet:"Au cabinet (présentiel)",visio:"En téléconsultation"};
+function validRequestModes(d,time,device,kind){
+ const dateMode=slotMode(d,time);
+ const allowed=dateMode?.short==="Visio uniquement"?["visio"]:["cabinet","visio"];
+ return device==="msp"&&kind==="first"?allowed.filter(m=>m==="cabinet"):allowed;
+}
+function renderSingleRequest(){
+ const panel=el("request-fields"),area=el("message-area"),message=el("message-text"),copy=el("copy-message");
+ const device=el("request-device"),kind=el("request-kind"),mode=el("request-mode");
+ if(!selectedSlot||childMode)return false;
+ panel.hidden=false;
+ const {d,time}=selectedSlot,allowed=validRequestModes(d,time,device.value,kind.value);
+ for(const option of mode.options)option.disabled=!!option.value&&!allowed.includes(option.value);
+ if(mode.value&&!allowed.includes(mode.value))mode.value="";
+ mode.disabled=!allowed.length;
+ const complete=Object.hasOwn(deviceLabels,device.value)&&Object.hasOwn(kindLabels,kind.value)&&allowed.includes(mode.value);
+ const hint=el("request-requirements");
+ hint.textContent=!allowed.length
+  ?"Le premier rendez-vous Mon soutien psy doit avoir lieu au cabinet. Choisissez un autre créneau permettant la consultation au cabinet."
+  :complete?"Informations complètes. Vous pouvez copier votre demande."
+  :device.value==="msp"&&kind.value==="first"?"Le premier rendez-vous Mon soutien psy doit avoir lieu au cabinet. Sélectionnez cette modalité."
+  :allowed.length===1?"Ce créneau est proposé uniquement en téléconsultation. Sélectionnez cette modalité."
+  :"Complétez les trois choix pour préparer votre message.";
+ area.hidden=!complete;
+ copy.disabled=!complete;
+ el("copy-status").textContent="";
+ message.value=complete?[
+  "Bonjour Monsieur Roy,",
+  "Je souhaite prendre ou déplacer un rendez-vous. Le créneau du "+label(d)+" à "+time+" me conviendrait.",
+  "Dispositif : "+deviceLabels[device.value]+"\nType de rendez-vous : "+kindLabels[kind.value]+"\nModalité : "+modeLabels[mode.value],
+  "Bien cordialement,"
+ ].join("\n\n"):"";
+ return complete;
+}
+el("request-fields").addEventListener("change",renderSingleRequest);
 let childUnlocked=false;
 let childReady=()=>true;
 
@@ -252,20 +301,18 @@ container.addEventListener("click",ev=>{
  container.querySelectorAll("button.slot").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
  document.getElementById("choice").textContent="Créneau souhaité : "+when;
  document.getElementById("copy-status").textContent="";
- prepareRequest(when);
-});
-function prepareRequest(when){
- document.getElementById("message-text").value="Bonjour Monsieur Roy,\n\nJe souhaite prendre ou déplacer un rendez-vous. Le créneau du "+when+" me conviendrait.\n\nBien cordialement,";
- document.getElementById("message-area").hidden=false;
+ selectedSlot={d,time:btn.dataset.time};
+ renderSingleRequest();
  requestAnimationFrame(()=>{
-  const copy=document.getElementById("copy-message");
-  copy.focus({preventScroll:true});
-  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({top:document.documentElement.scrollHeight,behavior:reduceMotion?"instant":"smooth"});
+  const next=[el("request-device"),el("request-kind"),el("request-mode")].find(field=>!field.value&&!field.disabled);
+  if(next)next.focus({preventScroll:true});
+  else if(!el("copy-message").disabled)el("copy-message").focus({preventScroll:true});
+  el("demande").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  });
-}
+});
 document.getElementById("copy-message").addEventListener("click",async()=>{
  if(childMode&&(!childUnlocked||!childReady()||!chosen.size))return;
+ if(!childMode&&!renderSingleRequest())return;
  const area=document.getElementById("message-text");area.focus();area.select();
  try{
   await navigator.clipboard.writeText(area.value);
