@@ -16,7 +16,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 </head><body id="haut">
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html">Sylvain Roy · Psychologue clinicien et chercheur associé</a><nav class="site-menu" aria-label="Navigation principale"><a href="/">Pratique clinique</a><a href="publications.html">Recherche et publications</a><a href="formation-conference.html">Formation et conférence</a></nav></div></header>
 <main class="wrap"><h1>Mes disponibilités</h1>
-<p class="hint">À partir du 18 janvier 2027, le mercredi est réservé aux consultations au cabinet. Les autres créneaux proposés sont uniquement en téléconsultation.</p>
+<p class="hint">À partir du 18 janvier 2027, le mercredi et le vendredi après-midi, vous pouvez consulter au cabinet ou en téléconsultation. Les rendez-vous au cabinet permettent un premier entretien Mon soutien psy et sont aussi ouverts aux personnes qui préfèrent le présentiel. Les autres créneaux sont uniquement en téléconsultation.</p>
 <p class="notice" id="child-mode-paused" hidden>Le choix en ligne de plusieurs créneaux pour un enfant est temporairement indisponible. <a href="index.html#dispositifs">Consulter les dispositifs du cabinet</a>.</p>
 <fieldset class="patient-gate" id="patient-gate" hidden>
 <legend>Êtes-vous déjà patient du cabinet ?</legend>
@@ -73,18 +73,19 @@ const dayNames=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi
 const months=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const label=d=>dayNames[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()];
-function slotMode(d){
+function slotMode(d,time){
  if(fmt(d)<"2027-01-18")return null;
- return d.getDay()===3
-  ?{short:"Cabinet uniquement",detail:"au cabinet uniquement"}
+ const day=d.getDay();
+ return day===3||(day===5&&time>="13:00")
+  ?{short:"Cabinet ou visio",detail:"cabinet ou téléconsultation, à préciser"}
   :{short:"Visio uniquement",detail:"téléconsultation uniquement"};
 }
 const slotText=(d,time,selected=false)=>{
- const mode=slotMode(d);
+ const mode=slotMode(d,time);
  return (selected?"✓ Sélectionné · ":"Libre · ")+time+(mode?" · "+mode.short:"");
 };
 const slotWhen=(d,time)=>{
- const mode=slotMode(d);
+ const mode=slotMode(d,time);
  return label(d)+" à "+time+(mode?" ("+mode.detail+")":"");
 };
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
