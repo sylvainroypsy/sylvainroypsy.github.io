@@ -78,13 +78,10 @@ const months=["janvier","février","mars","avril","mai","juin","juillet","août"
 const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const label=d=>dayNames[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()];
 function slotMode(d,time){
- if(["2026-12-30","2027-01-04","2027-01-05"].includes(fmt(d)))return {short:"Téléconsultation",detail:"téléconsultation uniquement"};
- if(["2027-01-06","2027-01-08","2027-01-09","2027-01-15","2027-01-16"].includes(fmt(d)))return {short:"Cabinet",detail:"au cabinet"};
- if(fmt(d)<"2027-01-18")return null;
  const day=d.getDay();
- return day===3||(day===5&&time>="13:00")
-  ?{short:"Cabinet ou téléconsultation",detail:"cabinet ou téléconsultation, à préciser"}
-  :{short:"Téléconsultation",detail:"téléconsultation uniquement"};
+ if(fmt(d)==="2026-12-30"||day===2)return {short:"Téléconsultation",detail:"téléconsultation uniquement"};
+ if(day===1||day===3||day===5||day===6)return {short:"Cabinet ou téléconsultation",detail:"cabinet ou téléconsultation, à préciser"};
+ return null;
 }
 const slotText=(d,time,selected=false)=>{
  const mode=slotMode(d,time);
