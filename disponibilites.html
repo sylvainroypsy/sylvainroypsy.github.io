@@ -79,6 +79,7 @@ const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 const label=d=>dayNames[d.getDay()]+" "+d.getDate()+" "+months[d.getMonth()];
 function slotMode(d,time){
  const day=d.getDay();
+ if(fmt(d)==="2027-01-06")return {short:"Cabinet",detail:"cabinet uniquement"};
  if(fmt(d)==="2026-12-30"||(fmt(d)==="2027-01-08"&&time==="10:30")||day===2)return {short:"Téléconsultation",detail:"téléconsultation uniquement"};
  if(day===1||day===3||day===5||day===6)return {short:"Cabinet ou téléconsultation",detail:"cabinet ou téléconsultation, à préciser"};
  return null;
