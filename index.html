@@ -66,13 +66,18 @@ main .hero-actions>h2.quick-links-title::after,main .hero-actions .dispositif-ac
 @media(min-width:701px){#nouveau-en-france{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:12px}#nouveau-en-france>.announcement-title{grid-column:1/-1}#nouveau-en-france>p{align-self:center}#nouveau-en-france>.block-top-action{margin-block-start:0}}
 #motifs-consultation,#cerveaux-differents{scroll-margin-top:29px}
 
-/* Alignement des rubriques administratives des deux cartes Mon soutien psy. */
-@media (min-width:951px){
- #premier-rendez-vous > :is(#mon-soutien-psy,#premier-rendez-vous-enfant){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-width:0}
- #premier-rendez-vous > :is(#mon-soutien-psy,#premier-rendez-vous-enfant) > .msp-intro{grid-row:1;min-width:0}
- #premier-rendez-vous > :is(#mon-soutien-psy,#premier-rendez-vous-enfant) > .msp-infos{grid-row:2;min-width:0}
- #premier-rendez-vous > :is(#mon-soutien-psy,#premier-rendez-vous-enfant) > .block-top-action{grid-row:3;align-self:end}
-}
+/* Informations communes, puis deux colonnes Mon soutien psy. */
+#premier-rendez-vous > #mon-soutien-psy{grid-column:1/-1;min-width:0}
+#mon-soutien-psy > p,#mon-soutien-psy > .note p{max-width:none}
+.msp-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-block:20px;align-items:stretch}
+#mon-soutien-psy .msp-panel{min-width:0;background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:none}
+#mon-soutien-psy .msp-panel h4{font-size:1.2rem;margin:0 0 12px}
+#mon-soutien-psy .msp-panel h5{font-size:.98rem;margin:12px 0 8px;line-height:1.35}
+#mon-soutien-psy .msp-panel ul{padding-left:1.2em;margin:8px 0}
+#mon-soutien-psy .msp-panel li+li{margin-top:7px}
+#mon-soutien-psy #premier-rendez-vous-enfant:target{padding-block-start:40px}
+@media(max-width:950px){.msp-columns{grid-template-columns:1fr}}
+@media(max-width:580px){#mon-soutien-psy .msp-panel{padding:16px}}
 
 /* Sélection directe des rubriques, sans modifier les liens internes. */
 .card:has(> .section-selected){cursor:pointer}
@@ -90,27 +95,27 @@ main .hero-actions>h2.quick-links-title::after,main .hero-actions .dispositif-ac
 <section class="section" id="dispositifs" style="background:#eef5f0"><div class="wrap"><div class="modality-heading"><h2>Consultations et modalités de prise en charge <span class="heading-ornament" aria-hidden="true">🌿</span></h2></div>
 <div class="grid" id="premier-rendez-vous">
 <article class="card" id="mon-soutien-psy"><span class="section-selected"><span aria-hidden="true">✓</span> Sélectionné</span>
-<div class="msp-intro"><h3><a class="section-select-link" href="#mon-soutien-psy">Mon soutien psy <span class="heading-ornament" aria-hidden="true">🌿</span></a></h3><p><strong>12 séances par année civile prises en charge par l’Assurance Maladie et votre mutuelle.</strong></p><p>Chaque séance coûte 50 €. Elles sont remboursées à 60% par l'assurance maladie et 40% par votre mutuelle.</p><p>Bénéficiaires de la CMU : prise en charge à 100 %, sans avance de frais.</p><div class="note"><strong>IMPORTANT</strong>
-<p style="margin-block:6px 0"><strong>Le premier entretien a obligatoirement lieu au cabinet.</strong></p></div><p><a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045186845" rel="noopener noreferrer">Voir l’article R. 162-68 du Code de la sécurité sociale</a></p><p>Les séances suivantes peuvent se dérouler en présentiel ou en téléconsultation.</p>
+<h3><a class="section-select-link" href="#mon-soutien-psy">Mon soutien psy <span class="heading-ornament" aria-hidden="true">🌿</span></a></h3>
+<p>Le dispositif est accessible aux enfants <strong>dès l’âge de 3 ans</strong>, aux adolescents et aux adultes.</p>
+<p><strong>En règle générale, jusqu’à 12 séances par année civile prises en charge par l’Assurance Maladie et votre mutuelle.</strong></p>
+<p>Chaque séance coûte 50 €. L’Assurance Maladie rembourse 60 % et votre mutuelle peut couvrir les 40 % restants. Les bénéficiaires de la Complémentaire santé solidaire (ex-CMU-C) bénéficient d’une prise en charge à 100 %, sans avance de frais.</p>
+<p><a href="https://www.sante.gouv.fr/le-remboursement-des-seances-de-psychologues-mon-soutien-psy" rel="noopener noreferrer">Informations officielles – Ministère de la Santé</a> · <a href="https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy" rel="noopener noreferrer">Assurance Maladie</a></p>
+<div class="note"><strong>IMPORTANT : le premier entretien d’évaluation a lieu au cabinet.</strong><p style="margin-block:6px 0">Les séances suivantes peuvent se dérouler en présentiel ou en téléconsultation. <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045186845" rel="noopener noreferrer">Article R. 162-68 du Code de la sécurité sociale</a>.</p></div>
+<div class="msp-columns">
+<section class="msp-panel" aria-labelledby="titre-msp-adultes">
+<h4 id="titre-msp-adultes">Adultes <span class="heading-ornament" aria-hidden="true">🌿</span></h4>
+<h5 id="soutien">Informations avant la prise de rendez-vous</h5>
+<ul><li>Prénom, nom, date de naissance, adresse et profession.</li><li>Email et téléphone mobile.</li><li>Attestation de droits à l’Assurance Maladie.</li></ul>
+</section>
+<article class="card msp-panel" id="premier-rendez-vous-enfant" aria-labelledby="titre-premier-rendez-vous-enfant">
+<span class="section-selected"><span aria-hidden="true">✓</span> Sélectionné</span>
+<h4 id="titre-premier-rendez-vous-enfant"><a class="section-select-link" href="#premier-rendez-vous-enfant">Enfants et adolescents <span class="heading-ornament" aria-hidden="true">🌿</span></a></h4>
+<p><strong>Dans ma pratique, le premier échange se fait avec le ou les parents, sans l’enfant.</strong></p>
+<h5>Informations avant la prise de rendez-vous</h5>
+<ul><li><strong>Enfant :</strong> prénom, nom, date de naissance et adresse.</li><li><strong>Pour chaque parent :</strong> prénom, nom, date de naissance, adresse, profession et numéro de téléphone.</li><li><strong>Parent auquel l’enfant est rattaché :</strong> préciser son nom et prénom et transmettre son attestation de droits à l’Assurance Maladie mentionnant l’enfant. Si l’enfant est rattaché aux deux parents, préciser celui dont les droits seront utilisés pour la feuille de soins.</li></ul>
+</article>
 </div>
-<div class="msp-infos"><hr class="modality-divider"><h4 id="soutien">Informations à adresser au cabinet avant la prise de rendez-vous <span class="heading-ornament" aria-hidden="true">🌿</span></h4><ul><li>Votre attestation de droits</li><li>Prénom, nom, date de naissance, adresse et profession.</li><li>Email</li><li>T. Mobile</li></ul><p><a href="https://www.ameli.fr/assure/remboursements/rembourse/remboursement-seance-psychologue-mon-soutien-psy" rel="noopener noreferrer">Informations officielles – Assurance Maladie</a></p><p><a class="button" href="disponibilites.html?dispositif=msp">Voir les disponibilités</a></p></div>
-<div class="block-top-action"><a class="back-to-top block-back-to-top" href="#accueil" aria-label="Retour en haut de page" title="Retour en haut de page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></a></div></article>
-<article class="card" id="premier-rendez-vous-enfant" aria-labelledby="titre-premier-rendez-vous-enfant"><span class="section-selected"><span aria-hidden="true">✓</span> Sélectionné</span>
-<div class="msp-intro">
-<h3 id="titre-premier-rendez-vous-enfant"><a class="section-select-link" href="#premier-rendez-vous-enfant">Mon soutien psy version enfant <span class="heading-ornament" aria-hidden="true">🌿</span></a></h3>
-<p>Le dispositif <a href="#mon-soutien-psy">Mon soutien psy</a> est accessible aux enfants <strong>dès l’âge de 3 ans</strong>. Il prévoit, en règle générale, <strong>jusqu’à 12 consultations par année civile</strong>. Elles sont sans reste à charge lorsque la mutuelle couvre le complément ou que vous bénéficiez d’une prise en charge à 100 % dans le cadre du dispositif.</p>
-<p><a href="https://www.sante.gouv.fr/le-remboursement-des-seances-de-psychologues-mon-soutien-psy" rel="noopener noreferrer">Informations officielles – Ministère de la Santé</a></p>
-<div class="note"><strong>IMPORTANT</strong>
-<p style="margin-block:6px 0"><strong>Le premier entretien a obligatoirement lieu au cabinet.<br>uniquement avec les parents, sans l’enfant.</strong></p></div>
-</div>
-<div class="msp-infos"><hr class="modality-divider"><h4>Informations à adresser au cabinet avant la prise de rendez-vous <span class="heading-ornament" aria-hidden="true">🌿</span></h4>
-<ul>
-<li><strong>Enfant :</strong> prénom, nom, date de naissance et adresse.</li>
-<li><strong>Pour chaque parent :</strong> prénom, nom, date de naissance, adresse, profession et numéro de téléphone.</li>
-<li>L’attestation de droits du parent auquel l’enfant est rattaché.</li>
-</ul>
-
-</div>
+<p><a class="button" href="disponibilites.html?dispositif=msp">Voir les disponibilités</a></p>
 <div class="block-top-action"><a class="back-to-top block-back-to-top" href="#accueil" aria-label="Retour en haut de page" title="Retour en haut de page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></a></div></article>
 <article class="card" id="consultations-hors-dispositif"><span class="section-selected"><span aria-hidden="true">✓</span> Sélectionné</span><h3><a class="section-select-link" href="#consultations-hors-dispositif">Consultations hors dispositif <span class="heading-ornament" aria-hidden="true">🌿</span></a></h3><p>Consultations en dehors des dispositifs Santé Psy Étudiant et Mon soutien psy.</p><p>Dans votre demande de rendez-vous, merci de préciser le format souhaité : <strong>au cabinet (en présentiel)</strong> ou <strong>en téléconsultation (en visio)</strong>.</p><ul><li>Enfant et guidance parentale : 55 €</li><li>Jeune adulte encore dépendant financièrement de ses parents : 65 €</li><li>Adulte : 75 €</li></ul><a href="#contact">Contacter le cabinet →</a><p><a class="button" href="disponibilites.html?dispositif=hors-dispositif">Voir les disponibilités</a></p><div class="block-top-action"><a class="back-to-top block-back-to-top" href="#accueil" aria-label="Retour en haut de page" title="Retour en haut de page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14"/></svg></a></div></article>
 <article class="card" id="sante-psy-etudiant"><span class="section-selected"><span aria-hidden="true">✓</span> Sélectionné</span><h3><a class="section-select-link" href="#sante-psy-etudiant">Santé Psy Étudiant <span class="heading-ornament" aria-hidden="true">🌿</span></a></h3><p>12 séances gratuites par année universitaire</p>
