@@ -11,7 +11,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 
 .child-intake{margin:0 0 26px}.child-intake form{margin-top:20px}.child-fields{margin:0 0 18px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:10px;min-width:0}.child-fields legend{font-weight:700;padding:0 6px}.child-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.child-fields label{display:block;font-weight:600}.child-fields input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:8px 10px;min-height:44px;border:1px solid #718a87;border-radius:7px;background:#fff;color:var(--ink);font:inherit}.child-fields input:disabled{background:#eef1ef;color:#536568}.child-wide,.child-same{grid-column:1/-1}.child-fields .child-same{font-weight:500;display:flex;align-items:center;gap:8px}.child-same input{width:18px;height:18px;margin:0}.child-unlock{background:var(--accent);color:white;border:0;border-radius:9px;min-height:44px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}.child-intake-state{margin:8px 0 0}#child-slots-title:focus{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:520px){.child-fields-grid{grid-template-columns:1fr}}
 .patient-gate{min-width:0;width:fit-content;max-width:100%;margin:12px 0 20px;padding:10px 12px 12px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb}.patient-gate legend{padding:0 6px;font-weight:700;color:var(--accent)}.patient-choices{display:flex;flex-wrap:wrap;gap:8px}.patient-choices label,.patient-next a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 12px;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.patient-choices input{width:16px;height:16px;margin:0;accent-color:#173f39}.patient-next{margin-top:10px}.patient-next a{text-decoration:none}.patient-next a:hover{background:#155048}.patient-choices label:focus-within,.patient-next a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-#request-intake{margin:20px 0 16px;padding:14px 0 0;border-top:1px solid var(--line)}#administrative-checklist{margin:16px 0 8px;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb;min-width:0}#administrative-checklist legend{font-weight:700;color:var(--accent);padding:0 6px}#checklist-items{display:grid;gap:6px}#checklist-items label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;cursor:pointer}#checklist-items input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--accent)}#checklist-progress,#intake-state{font-weight:700;color:var(--accent)}#request-fields{border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:12px 0 16px;background:#e5f1eb}#request-fields legend{font-weight:700;color:var(--accent);padding:0 6px}.request-fields-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.request-fields-grid label{display:block;font-weight:600}.request-fields-grid select{display:block;width:100%;margin-top:5px;padding:10px 8px;min-height:44px;border:1px solid #718a87;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.request-fields-grid select:disabled{background:#eef1ef;color:#536568}#request-requirements{margin:10px 0 0;font-weight:600;color:var(--accent)}@media(max-width:680px){.request-fields-grid{grid-template-columns:1fr}}
+#request-intake{margin:20px 0 16px;padding:14px 0 0;border-top:1px solid var(--line)}.slot-warning{margin:12px 0;padding:14px 16px;border:1px solid #c28f24;border-left:4px solid #a56d00;border-radius:9px;background:#fff2cf;color:#634900}.slot-warning p{margin:6px 0 10px}.slot-warning button{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:white;background:var(--accent);border:0;border-radius:8px;cursor:pointer}.slot-warning button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#administrative-checklist{margin:16px 0 8px;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb;min-width:0}#administrative-checklist legend{font-weight:700;color:var(--accent);padding:0 6px}#checklist-items{display:grid;gap:6px}#checklist-items label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;cursor:pointer}#checklist-items input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--accent)}#checklist-progress,#intake-state{font-weight:700;color:var(--accent)}#request-fields{border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:12px 0 16px;background:#e5f1eb}#request-fields legend{font-weight:700;color:var(--accent);padding:0 6px}.request-fields-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.request-fields-grid label{display:block;font-weight:600}.request-fields-grid select{display:block;width:100%;margin-top:5px;padding:10px 8px;min-height:44px;border:1px solid #718a87;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.request-fields-grid select:disabled{background:#eef1ef;color:#536568}#request-requirements{margin:10px 0 0;font-weight:600;color:var(--accent)}@media(max-width:680px){.request-fields-grid{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="assets/site-header.css">
 <link rel="stylesheet" href="assets/site-layout.css">
 </head><body id="haut">
@@ -65,6 +65,11 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 <label for="request-device">Dispositif<select id="request-device" required><option value="">Choisir…</option><option value="msp">Mon soutien psy</option><option value="spe">Santé Psy Étudiant</option><option value="hors-dispositif">Hors dispositif</option></select></label>
 <label for="request-kind">Type de rendez-vous<select id="request-kind" required><option value="">Choisir…</option><option value="first">Premier rendez-vous</option><option value="followup">Suivi</option></select></label>
 <label id="request-audience-label" for="request-audience" hidden>Pour qui ?<select id="request-audience"><option value="">Choisir…</option><option value="adult">Adulte</option><option value="child">Enfant ou adolescent</option></select></label>
+</div>
+<div id="slot-incompatibility" class="slot-warning" role="status" aria-live="polite" hidden>
+<strong id="slot-warning-title">Ce créneau est uniquement en téléconsultation.</strong>
+<p id="slot-warning-text"></p>
+<button type="button" id="choose-cabinet-slot">Voir les créneaux au cabinet</button>
 </div>
 <fieldset id="administrative-checklist" hidden>
 <legend>Vérifiez que vous disposez de tous les renseignements requis</legend>
@@ -182,8 +187,10 @@ function intakeKey(){
  if(device==="msp")return audience==="adult"?"mspAdult":audience==="child"?"mspChild":null;
  return null;
 }
+function selectedVisioOnly(){return !!selectedSlot&&slotMode(selectedSlot.d,selectedSlot.time)?.short==="Téléconsultation";}
+function incompatibleFirstMsp(){return selectedVisioOnly()&&el("request-device").value==="msp"&&el("request-kind").value==="first";}
 function intakeReady(){
- if(childMode||childModePaused)return false;
+ if(childMode||childModePaused||incompatibleFirstMsp())return false;
  const device=el("request-device").value,kind=el("request-kind").value,audience=el("request-audience").value;
  if(!Object.hasOwn(deviceLabels,device)||!Object.hasOwn(kindLabels,kind))return false;
  if(device==="msp"&&kind==="first"&&!["adult","child"].includes(audience))return false;
@@ -204,7 +211,11 @@ function updateIntake(resetMode=false){
  el("request-intake").hidden=false;
  const device=el("request-device").value,kind=el("request-kind").value,audience=el("request-audience");
  const needAudience=device==="msp"&&kind==="first";
- el("request-audience-label").hidden=!needAudience;
+ const incompatible=incompatibleFirstMsp();
+ const possibleIncompatibility=selectedVisioOnly()&&device==="msp"&&kind==="";
+ el("slot-incompatibility").hidden=!(incompatible||possibleIncompatibility);
+ el("slot-warning-text").textContent=incompatible?"Le premier entretien Mon soutien psy doit se dérouler au cabinet. Choisissez un créneau rose « Cabinet » ou gris « Cabinet ou téléconsultation ».":"Pour un premier rendez-vous Mon soutien psy, vous devrez choisir un créneau au cabinet. Les séances de suivi peuvent se dérouler en téléconsultation.";
+ el("request-audience-label").hidden=!needAudience||incompatible;
  audience.required=needAudience;
  if(!needAudience)audience.value="";
  const key=intakeKey(),itemBox=el("checklist-items");
@@ -220,13 +231,14 @@ function updateIntake(resetMode=false){
   }
   resetMode=true;
  }
- el("administrative-checklist").hidden=!key;
+ el("administrative-checklist").hidden=!key||incompatible;
  if(key){
   const boxes=[...itemBox.querySelectorAll('input[type="checkbox"]')];
   el("checklist-progress").textContent=boxes.filter(b=>b.checked).length+" / "+boxes.length+" éléments cochés";
  }
  const ready=intakeReady();
  if(resetMode)el("request-mode").value="";
+ el("intake-state").hidden=incompatible;
  el("intake-state").textContent=ready?"Sélectionnez votre modalité. Le rendez-vous ne sera confirmé qu’après réponse du cabinet.":key?"Cochez tous les éléments avant de préparer votre courriel.":needAudience?"Précisez si le premier rendez-vous concerne un adulte ou un enfant.":"Choisissez le dispositif et le type de rendez-vous.";
  if(ready)renderSingleRequest();
  else resetRequestMessage();
@@ -234,6 +246,14 @@ function updateIntake(resetMode=false){
 if(!childMode&&!childModePaused){
  for(const id of ["request-device","request-kind","request-audience"])el(id).addEventListener("change",()=>updateIntake(true));
  el("checklist-items").addEventListener("change",()=>updateIntake());
+ el("choose-cabinet-slot").addEventListener("click",()=>{
+  const current=selectedSlot?fmt(selectedSlot.d)+"T"+selectedSlot.time:"";
+  const compatible=[...container.querySelectorAll("button.slot")].filter(b=>b.dataset.mode==="cabinet"||b.dataset.mode==="mixte");
+  const target=compatible.find(b=>b.dataset.date+"T"+b.dataset.time>=current)||compatible[0];
+  const scrollTarget=target||container;
+  if(target)target.focus({preventScroll:true});
+  scrollTarget.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+ });
 }
 function renderSingleRequest(){
  const panel=el("request-fields"),area=el("message-area"),message=el("message-text"),copy=el("copy-message");
@@ -386,7 +406,8 @@ container.addEventListener("click",ev=>{
  updateIntake();
  requestAnimationFrame(()=>{
   const next=[el("request-device"),el("request-kind"),...(!el("request-audience-label").hidden?[el("request-audience")]:[])].find(field=>!field.value&&!field.disabled)||(!el("administrative-checklist").hidden?[...el("checklist-items").querySelectorAll('input[type="checkbox"]')].find(x=>!x.checked):null)||(!el("request-fields").hidden&&!el("request-mode").value&&!el("request-mode").disabled?el("request-mode"):null);
-  if(next)next.focus({preventScroll:true});
+  if(incompatibleFirstMsp())el("choose-cabinet-slot").focus({preventScroll:true});
+  else if(next)next.focus({preventScroll:true});
   else if(!el("copy-message").disabled)el("copy-message").focus({preventScroll:true});
   el("demande").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  });
