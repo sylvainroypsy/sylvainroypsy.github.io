@@ -67,7 +67,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 <label for="request-mode">Modalité<select id="request-mode" required><option value="">Choisir…</option><option value="cabinet">Au cabinet (présentiel)</option><option value="visio">En téléconsultation</option></select></label>
 </div>
 <p id="request-requirements" role="status" aria-live="polite">Complétez les trois choix pour préparer votre message.</p>
-</fieldset><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="6" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><p class="hint" id="child-message-help" hidden>Ce message est généré automatiquement. En cas de difficulté, contactez mon secrétariat au <span style="white-space:nowrap">04 76 94 92 87</span>.</p><button id="copy-message" type="button" style="margin-top:10px;width:min(100%,360px);min-height:44px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message dans le mail réponse<br><strong style="overflow-wrap:anywhere">et envoyez-le sroy.psychologue@gmail.com.</strong></button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Collez ce message dans le courriel réponse sroy.psychologue@gmail.com <strong>et envoyez-le.</strong></p></div></div>
+</fieldset><div id="message-area" hidden style="margin-top:16px"><label for="message-text" style="display:block;font-weight:700;margin-bottom:8px">Message à copier</label><textarea id="message-text" rows="6" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:inherit" readonly></textarea><p class="notice" id="spe-first-reminder" hidden><strong>Avant d’envoyer votre demande, complétez tous les renseignements ci-dessus dans votre courriel.</strong> <a href="index.html#etudiant" target="_blank" rel="noopener noreferrer">Voir les renseignements à fournir.</a></p><p class="hint" id="child-message-help" hidden>Ce message est généré automatiquement. En cas de difficulté, contactez mon secrétariat au <span style="white-space:nowrap">04 76 94 92 87</span>.</p><button id="copy-message" type="button" style="margin-top:10px;width:min(100%,360px);min-height:44px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:white;font:inherit;cursor:pointer">Copier ce message dans le mail réponse<br><strong style="overflow-wrap:anywhere">et envoyez-le sroy.psychologue@gmail.com.</strong></button><span id="copy-status" role="status" style="display:block;margin-top:8px;font-weight:700"></span><p id="email-instructions" class="hint mail-guide" style="margin-top:8px">Collez ce message dans le courriel réponse sroy.psychologue@gmail.com <strong>et envoyez-le.</strong></p></div></div>
 <p class="hint">Planning anonymisé. Disponibilités du 28/12/2026 au 23/01/2027 mises à jour le 24/12/2026 à 12:51. Les disponibilités peuvent évoluer.</p></div></main>
 <script>
 "use strict";
@@ -161,20 +161,24 @@ function renderSingleRequest(){
  if(mode.value&&!allowed.includes(mode.value))mode.value="";
  mode.disabled=!allowed.length;
  const complete=Object.hasOwn(deviceLabels,device.value)&&Object.hasOwn(kindLabels,kind.value)&&allowed.includes(mode.value);
+ const speFirst=device.value==="spe"&&kind.value==="first";
  const hint=el("request-requirements");
  hint.textContent=!allowed.length
   ?"Le premier rendez-vous Mon soutien psy doit avoir lieu au cabinet. Choisissez un autre créneau permettant la consultation au cabinet."
-  :complete?"Informations complètes. Vous pouvez copier votre demande."
+  :complete?(speFirst?"Votre demande est prête à copier. Complétez les renseignements administratifs dans votre courriel avant l’envoi.":"Informations complètes. Vous pouvez copier votre demande.")
   :device.value==="msp"&&kind.value==="first"?"Le premier rendez-vous Mon soutien psy doit avoir lieu au cabinet. Sélectionnez cette modalité."
   :allowed.length===1?(allowed[0]==="cabinet"?"Ce créneau est proposé au cabinet. Sélectionnez cette modalité.":"Ce créneau est proposé uniquement en téléconsultation. Sélectionnez cette modalité.")
   :"Complétez les trois choix pour préparer votre message.";
  area.hidden=!complete;
  copy.disabled=!complete;
+ el("spe-first-reminder").hidden=!(complete&&speFirst);
+ message.rows=complete&&speFirst?17:6;
  el("copy-status").textContent="";
  message.value=complete?[
   "Bonjour Monsieur Roy,",
-  "Je souhaite prendre ou déplacer un rendez-vous. Le créneau du "+label(d)+" à "+time+" me conviendrait.",
+  speFirst?"Je souhaite prendre un premier rendez-vous. Le créneau du "+label(d)+" à "+time+" me conviendrait.":"Je souhaite prendre ou déplacer un rendez-vous. Le créneau du "+label(d)+" à "+time+" me conviendrait.",
   "Dispositif : "+deviceLabels[device.value]+"\nType de rendez-vous : "+kindLabels[kind.value]+"\nModalité : "+modeLabels[mode.value],
+  ...(speFirst?["Renseignements à compléter avant l’envoi :\n- Nom et prénom :\n- Adresse courriel :\n- Université :\n- N° INE :\n- Date de naissance :\n- Téléphone mobile :\n- Adresse postale complète :\n- Compte Santé Psy Étudiant créé : oui/non"]:[]),
   "Bien cordialement,"
  ].join("\n\n"):"";
  return complete;
