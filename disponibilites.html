@@ -11,7 +11,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 
 .child-intake{margin:0 0 26px}.child-intake form{margin-top:20px}.child-fields{margin:0 0 18px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:10px;min-width:0}.child-fields legend{font-weight:700;padding:0 6px}.child-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.child-fields label{display:block;font-weight:600}.child-fields input:not([type=checkbox]){display:block;width:100%;margin-top:4px;padding:8px 10px;min-height:44px;border:1px solid #718a87;border-radius:7px;background:#fff;color:var(--ink);font:inherit}.child-fields input:disabled{background:#eef1ef;color:#536568}.child-wide,.child-same{grid-column:1/-1}.child-fields .child-same{font-weight:500;display:flex;align-items:center;gap:8px}.child-same input{width:18px;height:18px;margin:0}.child-unlock{background:var(--accent);color:white;border:0;border-radius:9px;min-height:44px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}.child-intake-state{margin:8px 0 0}#child-slots-title:focus{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:520px){.child-fields-grid{grid-template-columns:1fr}}
 .patient-gate{min-width:0;width:fit-content;max-width:100%;margin:12px 0 20px;padding:10px 12px 12px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb}.patient-gate legend{padding:0 6px;font-weight:700;color:var(--accent)}.patient-choices{display:flex;flex-wrap:wrap;gap:8px}.patient-choices label,.patient-next a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 12px;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.patient-choices input{width:16px;height:16px;margin:0;accent-color:#173f39}.patient-next{margin-top:10px}.patient-next a{text-decoration:none}.patient-next a:hover{background:#155048}.patient-choices label:focus-within,.patient-next a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-#request-intake{margin:0 0 24px}#administrative-checklist{margin:16px 0 8px;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb;min-width:0}#administrative-checklist legend{font-weight:700;color:var(--accent);padding:0 6px}#checklist-items{display:grid;gap:6px}#checklist-items label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;cursor:pointer}#checklist-items input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--accent)}#checklist-progress,#intake-state{font-weight:700;color:var(--accent)}#request-fields{border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:12px 0 16px;background:#e5f1eb}#request-fields legend{font-weight:700;color:var(--accent);padding:0 6px}.request-fields-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.request-fields-grid label{display:block;font-weight:600}.request-fields-grid select{display:block;width:100%;margin-top:5px;padding:10px 8px;min-height:44px;border:1px solid #718a87;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.request-fields-grid select:disabled{background:#eef1ef;color:#536568}#request-requirements{margin:10px 0 0;font-weight:600;color:var(--accent)}@media(max-width:680px){.request-fields-grid{grid-template-columns:1fr}}
+#request-intake{margin:20px 0 16px;padding:14px 0 0;border-top:1px solid var(--line)}#administrative-checklist{margin:16px 0 8px;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:#e5f1eb;min-width:0}#administrative-checklist legend{font-weight:700;color:var(--accent);padding:0 6px}#checklist-items{display:grid;gap:6px}#checklist-items label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 0;cursor:pointer}#checklist-items input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--accent)}#checklist-progress,#intake-state{font-weight:700;color:var(--accent)}#request-fields{border:1px solid var(--accent);border-radius:10px;padding:14px 16px;margin:12px 0 16px;background:#e5f1eb}#request-fields legend{font-weight:700;color:var(--accent);padding:0 6px}.request-fields-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.request-fields-grid label{display:block;font-weight:600}.request-fields-grid select{display:block;width:100%;margin-top:5px;padding:10px 8px;min-height:44px;border:1px solid #718a87;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.request-fields-grid select:disabled{background:#eef1ef;color:#536568}#request-requirements{margin:10px 0 0;font-weight:600;color:var(--accent)}@media(max-width:680px){.request-fields-grid{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="assets/site-header.css">
 <link rel="stylesheet" href="assets/site-layout.css">
 </head><body id="haut">
@@ -57,8 +57,10 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 </section>
 <h2 id="child-slots-title" tabindex="-1" hidden>2. Choisissez vos créneaux</h2>
 <div class="child-review" id="child-review" hidden><span id="child-count" role="status">Aucun créneau sélectionné</span><button type="button" id="review-slots" disabled>Voir ma sélection</button></div>
-<section class="request" id="request-intake" aria-labelledby="request-intake-title" hidden>
-<h2 id="request-intake-title">Avant de choisir un créneau</h2>
+<div id="weeks" class="weeks"></div>
+<div class="request" id="demande"><h2>Votre demande de rendez-vous</h2><p id="choice">Aucun créneau sélectionné.</p>
+<section id="request-intake" aria-labelledby="request-intake-title" hidden>
+<h2 id="request-intake-title">Renseignements avant d’envoyer votre demande</h2>
 <div class="request-fields-grid">
 <label for="request-device">Dispositif<select id="request-device" required><option value="">Choisir…</option><option value="msp">Mon soutien psy</option><option value="spe">Santé Psy Étudiant</option><option value="hors-dispositif">Hors dispositif</option></select></label>
 <label for="request-kind">Type de rendez-vous<select id="request-kind" required><option value="">Choisir…</option><option value="first">Premier rendez-vous</option><option value="followup">Suivi</option></select></label>
@@ -66,15 +68,13 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 </div>
 <fieldset id="administrative-checklist" hidden>
 <legend>Vérifiez que vous disposez de tous les renseignements requis</legend>
-<p id="checklist-intro">Cochez chaque élément dont vous disposez. Vous devrez le joindre à votre demande par courriel.</p>
+<p id="checklist-intro">Cochez chaque élément dont vous disposez. Vous devrez transmettre ces renseignements dans votre courriel.</p>
 <div id="checklist-items"></div>
 <p class="hint">Aucune donnée personnelle n’est saisie, enregistrée ni envoyée par cette liste. Si un renseignement vous manque, contactez le secrétariat au <span style="white-space:nowrap">04 76 94 92 87</span>.</p>
 <p id="checklist-progress" role="status" aria-live="polite"></p>
 </fieldset>
-<p id="intake-state" class="hint" role="status" aria-live="polite">Choisissez le dispositif et le type de rendez-vous pour afficher les créneaux.</p>
+<p id="intake-state" class="hint" role="status" aria-live="polite">Choisissez le dispositif et le type de rendez-vous.</p>
 </section>
-<div id="weeks" class="weeks"></div>
-<div class="request" id="demande"><h2>Votre demande de rendez-vous</h2><p id="choice">Aucun créneau sélectionné.</p>
 <fieldset id="request-fields" hidden>
 <legend>Informations obligatoires</legend>
 <div class="request-fields-grid">
@@ -192,19 +192,16 @@ function intakeReady(){
  const boxes=[...el("checklist-items").querySelectorAll('input[type="checkbox"]')];
  return activeChecklist===key&&boxes.length===checklists[key].length&&boxes.every(box=>box.checked);
 }
-function clearSingleSelection(){
- selectedSlot=null;
- container.querySelectorAll("button.slot").forEach(b=>b.setAttribute("aria-pressed","false"));
- el("choice").textContent="Aucun créneau sélectionné.";
- el("request-mode").value="";
+function resetRequestMessage(){
  el("request-fields").hidden=true;
  el("message-area").hidden=true;
  el("message-text").value="";
  el("copy-message").disabled=true;
  el("copy-status").textContent="";
 }
-function updateIntake(resetSelection=false){
- if(childMode||childModePaused)return;
+function updateIntake(resetMode=false){
+ if(childMode||childModePaused||!selectedSlot)return;
+ el("request-intake").hidden=false;
  const device=el("request-device").value,kind=el("request-kind").value,audience=el("request-audience");
  const needAudience=device==="msp"&&kind==="first";
  el("request-audience-label").hidden=!needAudience;
@@ -221,7 +218,7 @@ function updateIntake(resetSelection=false){
     lab.append(box,span);itemBox.appendChild(lab);
    }
   }
-  resetSelection=true;
+  resetMode=true;
  }
  el("administrative-checklist").hidden=!key;
  if(key){
@@ -229,22 +226,19 @@ function updateIntake(resetSelection=false){
   el("checklist-progress").textContent=boxes.filter(b=>b.checked).length+" / "+boxes.length+" éléments cochés";
  }
  const ready=intakeReady();
- if(resetSelection||!ready)clearSingleSelection();
- container.hidden=!ready;
- el("single-mode-note").hidden=!ready;
- el("demande").hidden=!ready;
- el("intake-state").textContent=ready?"Vous pouvez choisir un créneau ci-dessous. Le rendez-vous ne sera confirmé qu’après réponse du cabinet.":key?"Cochez tous les éléments pour afficher les créneaux.":needAudience?"Précisez si le premier rendez-vous concerne un adulte ou un enfant.":"Choisissez le dispositif et le type de rendez-vous pour afficher les créneaux.";
+ if(resetMode)el("request-mode").value="";
+ el("intake-state").textContent=ready?"Sélectionnez votre modalité. Le rendez-vous ne sera confirmé qu’après réponse du cabinet.":key?"Cochez tous les éléments avant de préparer votre courriel.":needAudience?"Précisez si le premier rendez-vous concerne un adulte ou un enfant.":"Choisissez le dispositif et le type de rendez-vous.";
+ if(ready)renderSingleRequest();
+ else resetRequestMessage();
 }
 if(!childMode&&!childModePaused){
- el("request-intake").hidden=false;
  for(const id of ["request-device","request-kind","request-audience"])el(id).addEventListener("change",()=>updateIntake(true));
  el("checklist-items").addEventListener("change",()=>updateIntake());
- updateIntake(true);
 }
 function renderSingleRequest(){
  const panel=el("request-fields"),area=el("message-area"),message=el("message-text"),copy=el("copy-message");
  const device=el("request-device"),kind=el("request-kind"),mode=el("request-mode");
- if(!selectedSlot||childMode||!intakeReady())return false;
+ if(!selectedSlot||childMode||!intakeReady()){resetRequestMessage();return false;}
  panel.hidden=false;
  const {d,time}=selectedSlot,allowed=validRequestModes(d,time,device.value,kind.value);
  for(const option of mode.options)option.disabled=!!option.value&&!allowed.includes(option.value);
@@ -385,14 +379,13 @@ container.addEventListener("click",ev=>{
   renderChildRequest();
   return;
  }
- if(!intakeReady())return;
  container.querySelectorAll("button.slot").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
  document.getElementById("choice").textContent="Créneau souhaité : "+when;
  document.getElementById("copy-status").textContent="";
  selectedSlot={d,time:btn.dataset.time};
- renderSingleRequest();
+ updateIntake();
  requestAnimationFrame(()=>{
-  const next=[el("request-mode")].find(field=>!field.value&&!field.disabled);
+  const next=[el("request-device"),el("request-kind"),...(!el("request-audience-label").hidden?[el("request-audience")]:[])].find(field=>!field.value&&!field.disabled)||(!el("administrative-checklist").hidden?[...el("checklist-items").querySelectorAll('input[type="checkbox"]')].find(x=>!x.checked):null)||(!el("request-fields").hidden&&!el("request-mode").value&&!el("request-mode").disabled?el("request-mode"):null);
   if(next)next.focus({preventScroll:true});
   else if(!el("copy-message").disabled)el("copy-message").focus({preventScroll:true});
   el("demande").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
