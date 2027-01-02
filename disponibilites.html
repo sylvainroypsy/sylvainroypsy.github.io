@@ -72,8 +72,13 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 <ul>
 <li>Enfant et guidance parentale : <strong>55 €</strong></li>
 <li>Jeune adulte encore dépendant financièrement de ses parents : <strong>65 €</strong></li>
-<li>Adulte : <strong>75 €</strong></li>
+<li>Adulte : <strong>80 €</strong></li>
 </ul>
+<p><strong>Le règlement doit être effectué avant la consultation.</strong></p>
+<div id="hors-accord" hidden>
+<p>Aucun premier rendez-vous ne sera confirmé sans dossier complet et accord explicite sur le tarif et le paiement en avance.</p>
+<label for="request-hors-tarif">Tarif que vous acceptez, avec règlement avant la consultation :<select id="request-hors-tarif"><option value="">Choisir le tarif correspondant à votre situation…</option><option value="55">55 € – Enfant et guidance parentale</option><option value="65">65 € – Jeune adulte encore dépendant financièrement de ses parents</option><option value="80">80 € – Adulte</option></select></label>
+</div>
 </div>
 <div id="slot-incompatibility" class="slot-warning" role="status" aria-live="polite" hidden>
 <strong id="slot-warning-title">Ce créneau est uniquement en téléconsultation.</strong>
@@ -82,7 +87,7 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 </div>
 <fieldset id="administrative-checklist" hidden>
 <legend>Vérifiez que vous disposez de tous les renseignements requis</legend>
-<p id="checklist-intro">Cochez chaque élément dont vous disposez. Vous devrez transmettre ces renseignements dans votre courriel.</p>
+<p id="checklist-intro">Tous les renseignements suivants doivent être transmis pour qu’un premier rendez-vous puisse être confirmé. Cochez chaque élément dont vous disposez, puis complétez le courriel avant de l’envoyer.</p>
 <div id="checklist-items"></div>
 <p class="hint">Aucune donnée personnelle n’est saisie, enregistrée ni envoyée par cette liste. Si un renseignement vous manque, contactez le secrétariat au <span style="white-space:nowrap">04 76 94 92 87</span>.</p>
 <p id="checklist-progress" role="status" aria-live="polite"></p>
@@ -178,6 +183,7 @@ if(deviceChosen)el("request-device").value=params.get("dispositif");
 let selectedSlot=null;
 const deviceLabels={msp:"Mon soutien psy",spe:"Santé Psy Étudiant","hors-dispositif":"Hors dispositif"};
 const kindLabels={first:"Premier rendez-vous",followup:"Suivi"};
+const horsTarifs={"55":"Enfant et guidance parentale","65":"Jeune adulte encore dépendant financièrement de ses parents","80":"Adulte"};
 const modeLabels={cabinet:"Au cabinet (présentiel)",visio:"En téléconsultation"};
 function validRequestModes(d,time,device,kind){
  const dateMode=slotMode(d,time);
@@ -211,6 +217,7 @@ function intakeReady(){
  const device=el("request-device").value,kind=el("request-kind").value,audience=el("request-audience").value;
  if(!Object.hasOwn(deviceLabels,device)||!Object.hasOwn(kindLabels,kind))return false;
  if(device==="msp"&&kind==="first"&&!["adult","child"].includes(audience))return false;
+ if(device==="hors-dispositif"&&kind==="first"&&!Object.hasOwn(horsTarifs,el("request-hors-tarif").value))return false;
  const key=intakeKey();
  if(!key)return true;
  const boxes=[...el("checklist-items").querySelectorAll('input[type="checkbox"]')];
@@ -228,6 +235,11 @@ function updateIntake(resetMode=false){
  el("request-intake").hidden=false;
  const device=el("request-device").value,kind=el("request-kind").value,audience=el("request-audience");
  el("hors-tarifs").hidden=device!=="hors-dispositif";
+ const horsFirst=device==="hors-dispositif"&&kind==="first";
+ el("hors-accord").hidden=!horsFirst;
+ const horsTarif=el("request-hors-tarif");
+ horsTarif.required=horsFirst;
+ if(!horsFirst)horsTarif.value="";
  const needAudience=device==="msp"&&kind==="first";
  const incompatible=incompatibleFirstMsp();
  const possibleIncompatibility=selectedVisioOnly()&&device==="msp"&&kind==="";
@@ -257,13 +269,14 @@ function updateIntake(resetMode=false){
  const ready=intakeReady();
  if(resetMode)el("request-mode").value="";
  el("intake-state").hidden=incompatible;
- el("intake-state").textContent=ready?"Sélectionnez votre modalité. Le rendez-vous ne sera confirmé qu’après réponse du cabinet.":key?"Cochez tous les éléments avant de préparer votre courriel.":needAudience?"Précisez si le premier rendez-vous concerne un adulte ou un enfant.":"Choisissez le dispositif et le type de rendez-vous.";
+ el("intake-state").textContent=ready?"Sélectionnez votre modalité. Le rendez-vous ne sera confirmé qu’après réponse du cabinet.":horsFirst&&!Object.hasOwn(horsTarifs,horsTarif.value)?"Sélectionnez le tarif que vous acceptez et complétez les renseignements requis.":key?"Cochez tous les éléments avant de préparer votre courriel.":needAudience?"Précisez si le premier rendez-vous concerne un adulte ou un enfant.":"Choisissez le dispositif et le type de rendez-vous.";
  if(ready)renderSingleRequest();
  else resetRequestMessage();
 }
 if(!childMode&&!childModePaused){
  for(const id of ["request-device","request-kind","request-audience"])el(id).addEventListener("change",()=>updateIntake(true));
  el("checklist-items").addEventListener("change",()=>updateIntake());
+ el("request-hors-tarif").addEventListener("change",()=>updateIntake(true));
  el("choose-cabinet-slot").addEventListener("click",()=>{
   const current=selectedSlot?fmt(selectedSlot.d)+"T"+selectedSlot.time:"";
   const compatible=[...container.querySelectorAll("button.slot")].filter(b=>b.dataset.mode==="cabinet"||b.dataset.mode==="mixte");
@@ -297,7 +310,7 @@ function renderSingleRequest(){
  area.hidden=!complete;
  copy.disabled=!complete;
  el("spe-first-reminder").hidden=!(complete&&speFirst);
- message.rows=complete&&speFirst?17:complete&&mspFirst?(checklist==="mspChild"?24:17):complete&&horsFirst?14:6;
+ message.rows=complete&&speFirst?17:complete&&mspFirst?(checklist==="mspChild"?24:17):complete&&horsFirst?16:6;
  el("copy-status").textContent="";
  message.value=complete?[
   "Bonjour Monsieur Roy,",
@@ -305,7 +318,7 @@ function renderSingleRequest(){
   "Dispositif : "+deviceLabels[device.value]+"\nType de rendez-vous : "+kindLabels[kind.value]+"\nModalité : "+modeLabels[mode.value],
   ...(speFirst?["Renseignements à compléter avant l’envoi :\n- Nom et prénom :\n- Adresse courriel :\n- Université :\n- N° INE :\n- Date de naissance :\n- Téléphone mobile :\n- Adresse postale complète :\n- Compte Santé Psy Étudiant créé : oui/non"]:[]),
   ...(mspFirst?["Public : "+(checklist==="mspChild"?"Enfant ou adolescent":"Adulte"),mspTemplates[checklist]]:[]),
-  ...(horsFirst?[horsTemplate]:[]),
+  ...(horsFirst?["J’accepte le tarif de "+el("request-hors-tarif").value+" € par consultation ("+horsTarifs[el("request-hors-tarif").value]+") et le règlement avant la consultation.",horsTemplate]:[]),
   "Bien cordialement,"
  ].join("\n\n"):"";
  return complete;
@@ -425,7 +438,7 @@ container.addEventListener("click",ev=>{
  selectedSlot={d,time:btn.dataset.time};
  updateIntake();
  requestAnimationFrame(()=>{
-  const next=[el("request-device"),el("request-kind"),...(!el("request-audience-label").hidden?[el("request-audience")]:[])].find(field=>!field.value&&!field.disabled)||(!el("administrative-checklist").hidden?[...el("checklist-items").querySelectorAll('input[type="checkbox"]')].find(x=>!x.checked):null)||(!el("request-fields").hidden&&!el("request-mode").value&&!el("request-mode").disabled?el("request-mode"):null);
+  const next=[el("request-device"),el("request-kind"),...(!el("request-audience-label").hidden?[el("request-audience")]:[]),...(!el("hors-accord").hidden?[el("request-hors-tarif")]:[])].find(field=>!field.value&&!field.disabled)||(!el("administrative-checklist").hidden?[...el("checklist-items").querySelectorAll('input[type="checkbox"]')].find(x=>!x.checked):null)||(!el("request-fields").hidden&&!el("request-mode").value&&!el("request-mode").disabled?el("request-mode"):null);
   if(incompatibleFirstMsp())el("choose-cabinet-slot").focus({preventScroll:true});
   else if(next)next.focus({preventScroll:true});
   else if(!el("copy-message").disabled)el("copy-message").focus({preventScroll:true});
