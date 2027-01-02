@@ -72,12 +72,12 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 <ul>
 <li>Enfant et guidance parentale : <strong>55 €</strong></li>
 <li>Jeune adulte encore dépendant financièrement de ses parents : <strong>65 €</strong></li>
-<li>Adulte : <strong>80 €</strong></li>
+<li>Adulte : <strong>75 €</strong></li>
 </ul>
 <p><strong>Le règlement doit être effectué avant la consultation.</strong></p>
 <div id="hors-accord" hidden>
 <p>Aucun premier rendez-vous ne sera confirmé sans dossier complet et accord explicite sur le tarif et le paiement en avance.</p>
-<label for="request-hors-tarif">Tarif que vous acceptez, avec règlement avant la consultation :<select id="request-hors-tarif"><option value="">Choisir le tarif correspondant à votre situation…</option><option value="55">55 € – Enfant et guidance parentale</option><option value="65">65 € – Jeune adulte encore dépendant financièrement de ses parents</option><option value="80">80 € – Adulte</option></select></label>
+<label for="request-hors-tarif">Tarif que vous acceptez, avec règlement avant la consultation :<select id="request-hors-tarif"><option value="">Choisir le tarif correspondant à votre situation…</option><option value="55">55 € – Enfant et guidance parentale</option><option value="65">65 € – Jeune adulte encore dépendant financièrement de ses parents</option><option value="75">75 € – Adulte</option></select></label>
 </div>
 </div>
 <div id="slot-incompatibility" class="slot-warning" role="status" aria-live="polite" hidden>
@@ -183,7 +183,7 @@ if(deviceChosen)el("request-device").value=params.get("dispositif");
 let selectedSlot=null;
 const deviceLabels={msp:"Mon soutien psy",spe:"Santé Psy Étudiant","hors-dispositif":"Hors dispositif"};
 const kindLabels={first:"Premier rendez-vous",followup:"Suivi"};
-const horsTarifs={"55":"Enfant et guidance parentale","65":"Jeune adulte encore dépendant financièrement de ses parents","80":"Adulte"};
+const horsTarifs={"55":"Enfant et guidance parentale","65":"Jeune adulte encore dépendant financièrement de ses parents","75":"Adulte"};
 const modeLabels={cabinet:"Au cabinet (présentiel)",visio:"En téléconsultation"};
 function validRequestModes(d,time,device,kind){
  const dateMode=slotMode(d,time);
