@@ -176,10 +176,12 @@ function validRequestModes(d,time,device,kind){
  return device==="msp"&&kind==="first"?allowed.filter(m=>m==="cabinet"):allowed;
 }
 const checklists={
+ hors:["Nom et prénom","Adresse courriel","Date de naissance","Adresse postale complète","Téléphone mobile"],
  spe:["Compte Santé Psy Étudiant créé","Nom et prénom","Adresse courriel","Université","N° INE","Date de naissance","Téléphone mobile","Adresse postale complète"],
  mspAdult:["Nom et prénom","Date de naissance","Adresse postale complète","Profession","Adresse courriel","Téléphone mobile","Attestation de droits à l’Assurance Maladie"],
  mspChild:["Enfant : nom, prénom et date de naissance","Enfant : adresse postale","Pour chaque parent : nom, prénom et date de naissance","Pour chaque parent : adresse postale et profession","Pour chaque parent : numéro de téléphone","Nom et prénom du parent auquel l’enfant est rattaché (celui dont les droits seront utilisés)","Attestation de droits de ce parent mentionnant l’enfant"]
 };
+const horsTemplate="Renseignements à compléter avant l’envoi :\n- Nom et prénom :\n- Adresse courriel :\n- Date de naissance (JJ/MM/AAAA) :\n- Adresse postale complète :\n- Téléphone mobile :";
 const mspTemplates={
  mspAdult:"Renseignements à compléter avant l’envoi :\n- Nom et prénom :\n- Date de naissance :\n- Adresse postale complète :\n- Profession :\n- Adresse courriel :\n- Téléphone mobile :\n- Attestation de droits à l’Assurance Maladie : à joindre",
  mspChild:"Renseignements à compléter avant l’envoi :\nEnfant :\n- Nom et prénom :\n- Date de naissance :\n- Adresse postale :\nPour chaque parent :\n- Nom et prénom :\n- Date de naissance :\n- Adresse postale :\n- Profession :\n- Téléphone :\nParent dont les droits seront utilisés :\n- Nom et prénom :\n- Attestation de droits mentionnant l’enfant : à joindre"
@@ -189,6 +191,7 @@ function intakeKey(){
  const device=el("request-device").value,kind=el("request-kind").value,audience=el("request-audience").value;
  if(kind!=="first")return null;
  if(device==="spe")return "spe";
+ if(device==="hors-dispositif")return "hors";
  if(device==="msp")return audience==="adult"?"mspAdult":audience==="child"?"mspChild":null;
  return null;
 }
@@ -272,25 +275,27 @@ function renderSingleRequest(){
  const complete=Object.hasOwn(deviceLabels,device.value)&&Object.hasOwn(kindLabels,kind.value)&&allowed.includes(mode.value);
  const speFirst=device.value==="spe"&&kind.value==="first";
  const mspFirst=device.value==="msp"&&kind.value==="first";
+ const horsFirst=device.value==="hors-dispositif"&&kind.value==="first";
  const checklist=intakeKey();
  const hint=el("request-requirements");
  hint.textContent=!allowed.length
   ?"Le premier rendez-vous Mon soutien psy doit avoir lieu au cabinet. Choisissez un autre créneau permettant la consultation au cabinet."
-  :complete?((speFirst||mspFirst)?"Votre demande est prête à copier. Complétez les renseignements administratifs dans votre courriel avant l’envoi.":"Informations complètes. Vous pouvez copier votre demande.")
+  :complete?((speFirst||mspFirst||horsFirst)?"Votre demande est prête à copier. Complétez les renseignements administratifs dans votre courriel avant l’envoi.":"Informations complètes. Vous pouvez copier votre demande.")
   :device.value==="msp"&&kind.value==="first"?"Le premier rendez-vous Mon soutien psy doit avoir lieu au cabinet. Sélectionnez cette modalité."
   :allowed.length===1?(allowed[0]==="cabinet"?"Ce créneau est proposé au cabinet. Sélectionnez cette modalité.":"Ce créneau est proposé uniquement en téléconsultation. Sélectionnez cette modalité.")
   :"Sélectionnez la modalité pour préparer votre message.";
  area.hidden=!complete;
  copy.disabled=!complete;
  el("spe-first-reminder").hidden=!(complete&&speFirst);
- message.rows=complete&&speFirst?17:complete&&mspFirst?(checklist==="mspChild"?24:17):6;
+ message.rows=complete&&speFirst?17:complete&&mspFirst?(checklist==="mspChild"?24:17):complete&&horsFirst?14:6;
  el("copy-status").textContent="";
  message.value=complete?[
   "Bonjour Monsieur Roy,",
-  (speFirst||mspFirst)?"Je souhaite prendre un premier rendez-vous. Le créneau du "+label(d)+" à "+time+" me conviendrait.":"Je souhaite prendre ou déplacer un rendez-vous. Le créneau du "+label(d)+" à "+time+" me conviendrait.",
+  (speFirst||mspFirst||horsFirst)?"Je souhaite prendre un premier rendez-vous. Le créneau du "+label(d)+" à "+time+" me conviendrait.":"Je souhaite prendre ou déplacer un rendez-vous. Le créneau du "+label(d)+" à "+time+" me conviendrait.",
   "Dispositif : "+deviceLabels[device.value]+"\nType de rendez-vous : "+kindLabels[kind.value]+"\nModalité : "+modeLabels[mode.value],
   ...(speFirst?["Renseignements à compléter avant l’envoi :\n- Nom et prénom :\n- Adresse courriel :\n- Université :\n- N° INE :\n- Date de naissance :\n- Téléphone mobile :\n- Adresse postale complète :\n- Compte Santé Psy Étudiant créé : oui/non"]:[]),
   ...(mspFirst?["Public : "+(checklist==="mspChild"?"Enfant ou adolescent":"Adulte"),mspTemplates[checklist]]:[]),
+  ...(horsFirst?[horsTemplate]:[]),
   "Bien cordialement,"
  ].join("\n\n"):"";
  return complete;
