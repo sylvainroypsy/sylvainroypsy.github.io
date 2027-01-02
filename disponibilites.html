@@ -117,11 +117,15 @@ const container=document.getElementById("weeks");
 const hideWeek14=fmt(start)==="2026-12-14";
 const hideWeek21=fmt(start)==="2026-12-21";
 const displayStart=hideWeek14||hideWeek21?add(start,7):start;
+const hideWeeksBefore="2027-01-04";
 let visibleWeek=0;
+let displayFirst=null;
 let displayLast=null;
 for(let w=0;w<4;w++){
  const from=add(displayStart,w*7);
+ if(fmt(from)<hideWeeksBefore)continue;
  if(hideWeek14&&w===2&&!Object.hasOwn(data,fmt(from)))continue;
+ if(!displayFirst)displayFirst=from;
  const week=document.createElement("section");week.className="week";week.setAttribute("aria-label","Semaine "+(++visibleWeek));
  const to=add(from,5),h=document.createElement("h2");h.textContent="Semaine du "+label(from)+" au "+label(to);week.appendChild(h);
  const daysEl=document.createElement("div");daysEl.className="days";
@@ -139,7 +143,8 @@ for(let w=0;w<4;w++){
 for(const hint of document.querySelectorAll("p.hint")){
  if(hint.textContent.startsWith("Planning anonymisé.")){
   const dateLabel=d=>fmt(d).split("-").reverse().join("/");
-  if(displayLast)hint.textContent=hint.textContent.replace(/Disponibilités du \d{2}\/\d{2}\/\d{4} au \d{2}\/\d{2}\/\d{4}/, `Disponibilités du ${dateLabel(displayStart)} au ${dateLabel(displayLast)}`);
+  if(displayFirst&&displayLast)hint.textContent=hint.textContent.replace(/Disponibilités du \d{2}\/\d{2}\/\d{4} au \d{2}\/\d{2}\/\d{4}/, `Disponibilités du ${dateLabel(displayFirst)} au ${dateLabel(displayLast)}`);
+  else hint.textContent="Planning anonymisé. Aucune semaine publiée actuellement. Les disponibilités peuvent évoluer.";
  }
 }
 const params=new URLSearchParams(location.search);
