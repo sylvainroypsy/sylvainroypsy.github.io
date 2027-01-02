@@ -66,6 +66,15 @@ header .nav-button:hover{background:#155048;text-decoration:none}
 <label for="request-kind">Type de rendez-vous<select id="request-kind" required><option value="">Choisir…</option><option value="first">Premier rendez-vous</option><option value="followup">Suivi</option></select></label>
 <label id="request-audience-label" for="request-audience" hidden>Pour qui ?<select id="request-audience"><option value="">Choisir…</option><option value="adult">Adulte</option><option value="child">Enfant ou adolescent</option></select></label>
 </div>
+<div id="hors-tarifs" class="notice" role="status" aria-live="polite" hidden>
+<strong>Les consultations hors dispositif sont payantes.</strong>
+<p>Tarifs par consultation, au cabinet ou en téléconsultation :</p>
+<ul>
+<li>Enfant et guidance parentale : <strong>55 €</strong></li>
+<li>Jeune adulte encore dépendant financièrement de ses parents : <strong>65 €</strong></li>
+<li>Adulte : <strong>75 €</strong></li>
+</ul>
+</div>
 <div id="slot-incompatibility" class="slot-warning" role="status" aria-live="polite" hidden>
 <strong id="slot-warning-title">Ce créneau est uniquement en téléconsultation.</strong>
 <p id="slot-warning-text"></p>
@@ -218,6 +227,7 @@ function updateIntake(resetMode=false){
  if(childMode||childModePaused||!selectedSlot)return;
  el("request-intake").hidden=false;
  const device=el("request-device").value,kind=el("request-kind").value,audience=el("request-audience");
+ el("hors-tarifs").hidden=device!=="hors-dispositif";
  const needAudience=device==="msp"&&kind==="first";
  const incompatible=incompatibleFirstMsp();
  const possibleIncompatibility=selectedVisioOnly()&&device==="msp"&&kind==="";
